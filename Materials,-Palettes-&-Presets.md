@@ -40,6 +40,8 @@ reds", etc.
 
 ![The Palettes card with three saved palettes](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/palettes.webp)
 
+![A palette that someone shared, under From the team](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/team-palettes.webp)
+
 ## Per-tool presets
 
 **Sculpt**, **Paint**, and **Biome** each have **three preset slots** at the top

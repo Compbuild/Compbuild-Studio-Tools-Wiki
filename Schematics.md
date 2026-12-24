@@ -40,6 +40,10 @@ has shared there, with pictures. Pick one and press **Import**. To share your ow
 pick a file and press **Share with the team**, or switch that on when you save a
 clipboard.
 
+![The team library: schematics that others on the server shared](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/team-library.webp)
+
+![Sharing a clipboard with the team while saving it](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/team-share.webp)
+
 Only who shared a file can replace or remove it, and players with
 `compbuild.library.manage`. Removing asks you to click twice. See
 [Multiplayer](Multiplayer-(Paper)#building-together).

@@ -90,10 +90,16 @@ world, and only while their editor is open or Live Edit is on. Players that anot
 plugin hides stay hidden. Anyone can switch it off for themselves under Settings.
 Clicking a name in the **Views** menu takes you there.
 
+![Another builder's selection, with their name on it](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/builders.webp)
+
+![The Views menu lists the other builders](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/team-views.webp)
+
 **The library** is in `plugins/CompbuildStudioTools/library/`: `schematics/` holds
 `.schem` files, `palettes/` text files with one block on each line. You can put files
 there by hand; they show up the next time someone opens the library. `index.txt` says
 who shared what.
+
+![The team library in the import window](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/team-library.webp)
 
 | Permission | Allows |
 | --- | --- |
