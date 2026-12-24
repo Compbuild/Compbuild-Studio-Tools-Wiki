@@ -62,7 +62,7 @@ main .shot img{display:block;max-width:100%;height:auto;border:1px solid var(--b
 <div class="topbar"><button id="menu">☰ Menu</button><b>Compbuild Studio Tools</b></div>
 <div class="layout">
 <aside class="side">
-  <div class="brand"><span class="mark"></span><span><b>Compbuild Studio Tools</b><small>Wiki · v5.0.0-beta</small></span></div>
+  <div class="brand"><span class="mark"></span><span><b>Compbuild Studio Tools</b><small>Wiki · v5.0.1-beta</small></span></div>
   <nav><a href="#home">Home</a><a href="#installation">Installation</a><a href="#getting-started">Getting Started</a><a href="#controls">Controls</a><a href="#quick-tools">Quick Tools</a><a href="#tools">Tools</a><a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a><a href="#schematics">Schematics</a><a href="#top-bar-settings">Top Bar &amp; Settings</a><a href="#languages">Languages</a><a href="#multiplayer-paper">Multiplayer (Paper)</a><a href="#faq">FAQ</a></nav>
 </aside>
 <main>
@@ -72,7 +72,7 @@ main .shot img{display:block;max-width:100%;height:auto;border:1px solid var(--b
 history, and a clean monochrome/orange UI. Build fast in singleplayer, or on a
 Paper server with the companion plugin.</p>
 <blockquote>
-<p><strong>5.0.0-beta — expect bugs, and more tools and fixes are still coming.</strong></p>
+<p><strong>5.0.1-beta — expect bugs, and more tools and fixes are still coming.</strong></p>
 </blockquote>
 <p><strong>New in 5.0:</strong> <a href="#tools--more-than-a-box">connected, lasso and combined selections</a>,
 <a href="#tools--your-last-copies">your last copies</a>, <a href="#tools--symmetry">symmetry</a>,
@@ -951,8 +951,8 @@ game (up to 12), and the <strong>✕</strong> forgets it.</p>
 <tbody>
 <tr>
 <td><strong>Air</strong></td>
-<td>Empty space in the copy clears what is there. Those blocks are outlined in red first.</td>
-<td>Only blocks are pasted, around what is there.</td>
+<td>Empty space in the copy clears what is there: in a paste, along a path, and in a move, stack or array. Pastes and paths outline those blocks in red first.</td>
+<td>Only blocks are placed, around what is there.</td>
 </tr>
 <tr>
 <td><strong>Entities</strong></td>
@@ -984,8 +984,9 @@ to place (and place again — settings stay until <strong>Reset</strong>).</p>
 <h2 id="tools--array">Array</h2>
 <p>Repeats what you selected in a row: set <strong>Copies</strong> (the wheel does it too), then click
 the block where the first copy's corner goes. That sets the direction and the distance
-for all of them; click higher and they climb like stairs. Air is
-skipped so copies overlay terrain. Chest contents, signs and entities come along if
+for all of them; click higher and they climb like stairs. With <strong>Air</strong> on, the empty
+space in it clears what is in the way, but never a block of another copy; with it off,
+the copies go around what is there. Chest contents, signs and entities come along if
 <strong>Contents</strong> and <strong>Entities</strong> are on.</p>
 <a class="shot" href="images/array.webp"><img src="images/array.webp" alt="Array: four copies of a column in a row" width="1600" height="900" loading="lazy"></a>
 <h2 id="tools--path">Path</h2>
@@ -1001,8 +1002,8 @@ bottom.</p>
 a double-click picks up the whole path. See <a href="#controls">Controls</a>.</p>
 <p>Wheel = width, Shift+wheel = height, Ctrl+wheel = slack. When repeating the
 clipboard, the wheel sets your flying speed. While you fly it does so with every tool.</p>
-<p><strong>Preview colours:</strong> green is new, orange replaces a block, and blocks that
-already match are left out. <strong>H</strong> switches Tinted → Textured → Outline.</p>
+<p><strong>Preview colours:</strong> green is new, orange replaces a block, red outlines a block
+that goes, and blocks that already match are left out. <strong>H</strong> switches Tinted → Textured → Outline.</p>
 <a class="shot" href="images/path-styles.webp"><img src="images/path-styles.webp" alt="The three preview styles: Tinted, Textured and Outline" width="2492" height="520" loading="lazy"></a>
 <p><strong>After building,</strong> the points and guides stay. Add more and press <strong>Build path</strong>
 again to carry on, or press <strong>New path</strong> to start another. <strong>Ctrl+Z</strong> takes back
@@ -1020,6 +1021,12 @@ the blocks first, then the points.</p>
    clipboard card shows the direction.</li>
 </ol>
 <a class="shot" href="images/path-road.webp"><img src="images/path-road.webp" alt="A copied piece of road repeated along a curve" width="1600" height="900" loading="lazy"></a>
+<p><strong>Through a hill:</strong> with <strong>Air</strong> on (on the clipboard card), empty space in the copied
+piece clears what is in its way, so a tunnel stays open and a road gets its headroom.
+Those blocks are outlined in red first, and <strong>Cleared</strong> counts them. Off, the path only
+places blocks. Empty space copied from under the piece never digs into the ground. A
+copy of nothing but air works too: it cuts a way through.</p>
+<a class="shot" href="images/path-air.webp"><img src="images/path-air.webp" alt="A copied piece of tunnel run through a hill: what it clears is outlined in red, then the finished tunnel" width="1864" height="580" loading="lazy"></a>
 <p>With <strong>Contents</strong> and <strong>Entities</strong> on, every piece along the path brings its chests,
 signs, armor stands and displays, turned the way the path runs.</p>
 <a class="shot" href="images/path-road-built.webp"><img src="images/path-road-built.webp" alt="The finished road" width="1240" height="832" loading="lazy"></a>

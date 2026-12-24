@@ -5,7 +5,7 @@ An original, in-game **CAD-style world editor** for **Minecraft Java 1.21.11
 history, and a clean monochrome/orange UI. Build fast in singleplayer, or on a
 Paper server with the companion plugin.
 
-> **5.0.0-beta — expect bugs, and more tools and fixes are still coming.**
+> **5.0.1-beta — expect bugs, and more tools and fixes are still coming.**
 
 **New in 5.0:** [connected, lasso and combined selections](<Tools.md#more-than-a-box>),
 [your last copies](<Tools.md#your-last-copies>), [symmetry](<Tools.md#symmetry>),

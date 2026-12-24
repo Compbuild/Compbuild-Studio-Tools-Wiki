@@ -187,7 +187,7 @@ Three switches on the clipboard card, also under **Actions** in the right panel:
 
 | Switch | On | Off |
 | ------ | -- | --- |
-| **Air** | Empty space in the copy clears what is there. Those blocks are outlined in red first. | Only blocks are pasted, around what is there. |
+| **Air** | Empty space in the copy clears what is there: in a paste, along a path, and in a move, stack or array. Pastes and paths outline those blocks in red first. | Only blocks are placed, around what is there. |
 | **Entities** | Armor stands, paintings, item frames, animals and other entities come along. Yellow boxes show them. | They stay behind. |
 | **Contents** | What is in chests and on signs and banners comes along. | Chests arrive empty, signs blank. |
 
@@ -215,8 +215,9 @@ to place (and place again — settings stay until **Reset**).
 
 Repeats what you selected in a row: set **Copies** (the wheel does it too), then click
 the block where the first copy's corner goes. That sets the direction and the distance
-for all of them; click higher and they climb like stairs. Air is
-skipped so copies overlay terrain. Chest contents, signs and entities come along if
+for all of them; click higher and they climb like stairs. With **Air** on, the empty
+space in it clears what is in the way, but never a block of another copy; with it off,
+the copies go around what is there. Chest contents, signs and entities come along if
 **Contents** and **Entities** are on.
 
 ![Array: four copies of a column in a row](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/array.webp)
@@ -240,8 +241,8 @@ a double-click picks up the whole path. See [Controls](Controls).
 Wheel = width, Shift+wheel = height, Ctrl+wheel = slack. When repeating the
 clipboard, the wheel sets your flying speed. While you fly it does so with every tool.
 
-**Preview colours:** green is new, orange replaces a block, and blocks that
-already match are left out. **H** switches Tinted → Textured → Outline.
+**Preview colours:** green is new, orange replaces a block, red outlines a block
+that goes, and blocks that already match are left out. **H** switches Tinted → Textured → Outline.
 
 ![The three preview styles: Tinted, Textured and Outline](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/path-styles.webp)
 
@@ -262,6 +263,14 @@ the blocks first, then the points.
    clipboard card shows the direction.
 
 ![A copied piece of road repeated along a curve](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/path-road.webp)
+
+**Through a hill:** with **Air** on (on the clipboard card), empty space in the copied
+piece clears what is in its way, so a tunnel stays open and a road gets its headroom.
+Those blocks are outlined in red first, and **Cleared** counts them. Off, the path only
+places blocks. Empty space copied from under the piece never digs into the ground. A
+copy of nothing but air works too: it cuts a way through.
+
+![A copied piece of tunnel run through a hill: what it clears is outlined in red, then the finished tunnel](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/path-air.webp)
 
 With **Contents** and **Entities** on, every piece along the path brings its chests,
 signs, armor stands and displays, turned the way the path runs.
