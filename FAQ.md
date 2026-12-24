@@ -19,7 +19,9 @@ built from the same shared protocol code, which carries a `PROTOCOL_VERSION`
 - **Same protocol version → it just works**, even if the display versions
   differ. Most updates (new tools, UI, fixes) don't change the wire format, so
   the protocol stays 1 and mixed nearby versions interoperate. You don't have to
-  update both in lockstep.
+  update both in lockstep. New server features do need both sides: displays, seeing
+  other builders and the shared library work once the mod **and** the plugin are 5.0
+  or newer.
 - **Different protocol version → cleanly refused, not broken.** A newer mod
   against an older plugin gets an explicit handshake refusal in chat
   (*"Protocol mismatch (client v2, server v1) — update the mod or the
@@ -34,6 +36,12 @@ No. The server applies edits with authority and vanilla broadcasts the changes,
 so everyone sees them. Only the **editor** needs the client mod (and the
 `compbuild.edit` permission).
 
+### Can others see what I'm building before I place it?
+
+On a server with the plugin, others who may edit see a box around your selection or
+paste, with your name. Switch off **Settings → Share what I do** to hide it. Players
+without the mod never see it.
+
 ### Is it safe on a server with regions/claims?
 
 With **WorldGuard** installed it respects region build permissions (blocks you
@@ -47,6 +55,17 @@ Almost always a **stale client jar** or a plugin that didn't load. Follow the
 **Troubleshooting the handshake** steps in [[Multiplayer (Paper)]] — the
 in-game messages name the exact failing step.
 
+### A Quick Tool is on, but nothing happens. Why?
+
+Hold the pointer over the tool in the panel (**R**), it says so there. The usual
+reasons:
+
+- You aren't in Creative mode. The tools rest until you are.
+- The server has no Compbuild plugin, an older one, or you lack the permission
+  `compbuild.quick`. See [[Quick Tools]].
+- Its icon beside the hotbar is dimmed: it waits for another tool, such as
+  *Swap*.
+
 ### Can I edit with Air?
 
 Yes — **Air** is the first entry in the material picker. Painting, filling, or
@@ -56,7 +75,7 @@ building with Air **erases**. See [[Materials, Palettes & Presets]].
 
 Yes. Every tool's knobs, palettes, the material and recents, named palettes, and
 presets are saved to `config/compbuildtools-settings.json` and restored next
-launch.
+launch. Saved views and pinned copies are kept in files next to it.
 
 ### Is Studio Tools free?
 
@@ -75,5 +94,5 @@ redistribution.
 
 Open an issue on the [repository](https://github.com/c0mputerrr/compbuildtools).
 Include your Minecraft/mod versions, whether it's singleplayer or a Paper
-server, and any relevant chat/console lines (the Settings "Server:" row and
-"Font:" row are useful for those areas).
+server, and any relevant chat/console lines (on a server, the "Server:" text at
+the right end of the top bar helps too).

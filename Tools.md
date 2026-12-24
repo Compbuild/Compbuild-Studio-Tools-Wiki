@@ -1,13 +1,12 @@
 # Tools
 
-The left **rail** holds every tool (hover an icon for its name). The active
-tool's settings appear in the right **Tool Options** panel, whose title bar has
-a **?** button (a short description of the tool) and, for Sculpt/Paint/Biome,
-three **preset slots** — see [[Materials, Palettes & Presets]].
+The left **rail** holds every tool. The active tool's settings appear in the
+**right panel**, with a **?** button (a short description of the tool) and, for
+Sculpt/Paint/Biome, three **preset slots** — see
+[[Materials, Palettes & Presets]].
 
-Most numeric values are **draggable sliders** (click the track to jump, drag
-the knob); some use −/＋ steppers or cycle chips. Every control **explains
-itself on hover**.
+Numbers are **sliders**: click or drag anywhere along one, or use **−** and **＋**.
+Every control **explains itself on hover**.
 
 ---
 
@@ -20,9 +19,31 @@ Clicking away from the selection clears it.
 ## Selection
 
 Two clicks make a box. Drag its **arrows** to move, its **edges** to resize,
-and the gold **ring** to rotate 90°. The right panel shows size/volume, a
-**Confirm selection** button, **New**/**Clear**, and rotate/nudge controls
-under **More…**.
+and the gold **ring** to rotate 90°. The right panel shows its size and volume,
+with **Confirm selection** and **Clear selection** pinned at the bottom and more
+under **Rotate, flip, nudge**.
+
+### More than a box
+
+The buttons at the top of the settings choose how you select:
+
+| Way | How |
+| --- | --- |
+| **Box** | Two clicks, corner to corner. |
+| **Connected** | One click selects everything connected to that block: click a roof and you have the whole roof. |
+| **Lasso** | Hold the mouse button and draw around the blocks. |
+
+- **Match** (Connected) decides what counts as connected: **Same** kind of block,
+  **Similar** (planks with their stairs, slabs and fences) or **Any** block that
+  touches. **Reach** is how far from your click it looks.
+- **Depth** (Lasso) is how many blocks behind the ones you see are taken too.
+
+**Add and take away.** Hold **Ctrl** and click to add to the selection, **Ctrl** and
+right-click to take away, in all three ways. Or press **Add** or **Remove** in the
+panel, so that every click does it.
+
+Fill, Replace, Delete, Copy, Cut, Move, Walls, Stack, Gradient and Noise fill change
+only what is selected, whatever its shape.
 
 ## Sculpt (terrain)
 
@@ -56,7 +77,7 @@ Best used in **cursor mode** (the tool follows the mouse cursor):
 4. **Release right-click** to commit the whole surface as one undoable edit.
 5. **Left-click again** to start a new slope.
 
-The Tool Options panel shows the live **angle**, **height difference (Δh)**,
+The right panel shows the live **angle**, **height difference (Δh)**,
 **run** and **Euclidean distance**, plus a **Width** slider and a **Reset**
 button. Very large slopes are batched into a single efficient edit.
 
@@ -111,6 +132,37 @@ A Photoshop-style dithered fade between **two material swatches** (A → B).
 Choose **Linear** or **Radial**, run it along the selection's tallest axis or
 **click two blocks** to aim the fade at any angle, then **Apply**.
 
+## Symmetry
+
+The **Symmetry** card repeats what you do on the other sides, with every tool that
+places blocks, and pastes too.
+
+- **2-way** mirrors to the other side, **4-way** to all four, and **Circle** repeats
+  it around a centre, 2 to 16 times.
+- **Move the centre**, then click a block. *On a block* suits builds an odd number of
+  blocks wide, *Between* an even number.
+- Stairs, doors and signs turn to match. One **Ctrl+Z** takes back all sides.
+
+## Your last copies
+
+The **Copies** card keeps the last ten things you copied, as small pictures. Click
+one to carry it again. The **pin** in its corner keeps it, also after you leave the
+game (up to 12), and the **✕** forgets it.
+
+## What a copy takes along
+
+Three switches on the clipboard card, also under **Actions** in the right panel:
+
+| Switch | On | Off |
+| ------ | -- | --- |
+| **Air** | Empty space in the copy clears what is there. Those blocks are outlined in red first. | Only blocks are pasted, around what is there. |
+| **Entities** | Armor stands, paintings, item frames, animals and other entities come along. Yellow boxes show them. | They stay behind. |
+| **Contents** | What is in chests and on signs and banners comes along. | Chests arrive empty, signs blank. |
+
+All three start switched on and are remembered. Copy, cut, paste and move follow
+them, and undo brings everything back. On servers, **Entities** and **Contents** need
+the Compbuild plugin. Players, dropped items and arrows are never copied.
+
 ## Transform (clipboard)
 
 Shapes the **clipboard** before you place it. Copy something, then:
@@ -127,30 +179,90 @@ to place (and place again — settings stay until **Reset**).
 
 Places repeated copies of the clipboard in a line: set the count with
 **Ctrl+wheel**, then click a block to set the step direction/spacing. Air is
-skipped so copies overlay terrain.
+skipped so copies overlay terrain. Chest contents, signs and entities come along if
+**Contents** and **Entities** are on.
 
 ## Path
 
 Click to drop points; a **live ghost** shows the exact blocks the path will
-place. A bottom-right card holds Type/Width/Height/Slack/Build/Clear.
+place. The settings are in the right panel, with **Build path** pinned at its
+bottom.
 
-**Types:** **Line** (1-wide) · **Band** (adjustable-width road/wall) · **Drape**
-(sags like rope; Invert arches) · **Smooth** (curve through every point) ·
-**Curve** (pulled toward interior points) · **Stamp** (repeats the **clipboard**
-at a spacing — copy something first).
+**Types:** **Line** (1-wide) · **Band** (adjustable-width path/wall) · **Drape**
+(sags like rope, or arches) · **Smooth** (curve through every point) ·
+**Curve** (pulled toward interior points). Choose **Clipboard** instead of
+**Block** to repeat what you copied end to end.
 
-Wheel = width, Shift+wheel = height, Ctrl+wheel = slack/spacing.
+**Moving points:** click one, move, click again. **Shift+click** picks several,
+a double-click picks up the whole path. See [Controls](Controls).
+
+Wheel = width, Shift+wheel = height, Ctrl+wheel = slack. When repeating the
+clipboard, the wheel sets your flying speed. While you fly it does so with every tool.
+
+**Preview colours:** green is new, orange replaces a block, and blocks that
+already match are left out. **H** switches Tinted → Textured → Outline.
+
+**After building,** the points and guides stay. Add more and press **Build path**
+again to carry on, or press **New path** to start another. **Ctrl+Z** takes back
+the blocks first, then the points.
+
+**Repeating a copied piece:** copy a piece of path (**C**), pick Path and choose
+**Clipboard**.
+
+1. Hover the end of the existing path. It lights up green when your first point
+   will snap to it. Click. The new path starts at that one's height.
+2. Click along the route; the path runs through your points. **Guides** shows
+   the edges, the direction and a cross-section every few blocks.
+3. Finish near another path. The marker there says *Lines up*, or what's off,
+   such as *1 too low*. **Line up** fixes both ends.
+4. **Build path**. If it runs backwards, change **Facing**; the arrow on the
+   clipboard card shows the direction.
+
+With **Contents** and **Entities** on, every piece along the path brings its chests,
+signs, armor stands and displays, turned the way the path runs.
 
 ## Geometry
 
 Plots exact shapes from a few clicked points — lines, circles, spheres, domes,
 cylinders and more, hollow or filled. **Keep existing** places into air only.
+Points move like path points and have their own **Ctrl+Z**.
+
+## Display
+
+Moves, turns and resizes **block and item displays**: blocks and items that can stand
+anywhere, at any angle and in any size.
+
+1. **Click** a display to pick it. If several ride on each other, each piece is
+   picked by itself.
+2. Choose **Move**, **Turn** or **Size**, and pull an arrow, a ring or a knob. Pulling a
+   knob resizes that side; the other side stays put.
+3. Or use **−** and **＋** in the panel, which shows the exact numbers. The **Step**
+   list sets how fine.
+
+- **Make one:** press **Block** (the chosen block) or **Item** (what is in your hand),
+  then click where it goes.
+- **Line up with blocks** moves it to whole blocks, **Set upright** takes every turn
+  away, and **Full size** makes it as large as a normal block.
+- **Ctrl+D** duplicates, **Delete** deletes, the **arrow keys** and **Page Up / Down**
+  move it one step. Each is one **Ctrl+Z**.
+- **In Live Edit**, choose the *Display entity* mode. **Alt+scroll** picks Move, Turn,
+  Tilt, Size or Stretch, and the wheel does it to the display you picked.
+
+Text displays can be moved and turned, but their text can't be changed here. On a
+server, displays need plugin 5.0 or newer.
+
+## Measure
+
+Click two blocks. The panel shows the distance between them, how much higher one is,
+the slope, and how many blocks are in the box around them. **Select** turns that box
+into a selection.
 
 ## Biome
 
 Paints **biomes** with the same noise patterns as Paint: build a weighted biome
 palette (**+ Biome** opens the chooser), pick Pattern/Size/Radius/Shape, and
-click. Applied via vanilla `/fillbiome`; each stroke snapshots what it replaced,
+click. Applied via vanilla `/fillbiome` (so you need permission for that
+command — cheats on in singleplayer, operator on a server); each stroke snapshots what it replaced,
 so **Ctrl+Z paints the old biomes back** while the Biome tool is active.
 
 ---

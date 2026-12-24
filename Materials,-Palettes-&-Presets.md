@@ -1,48 +1,49 @@
 # Materials, Palettes & Presets
 
-The **right panel** has three tabs: **MATERIAL** (what you place), **RECENT**
-(your last materials), and **PROPS** (the context inspector).
+The top of the **right panel** shows the block your tools place, with your recent
+ones in a row below it.
 
-## The material picker
+## The block picker
 
-Click the material row (or a gradient swatch, or press the eyedropper) to open
-the picker **as an overlay** — the tools stay visible behind it. **Type to
-search**, click a block to choose it, or click **✕** / outside to close.
+Click the block (or a gradient colour, or **Pick** in the tool rail) to open the
+picker. **Type to search**, click a block to choose it, or click outside, **✕** or
+**Esc** to close. The mouse wheel scrolls.
 
-- **Air is the first entry** (a hollow slashed square). Painting, filling, or
+- **Air is the first entry** (a dashed square). Painting, filling, or
   building with **Air erases** — a brush-shaped delete, a fill-as-clear, a
   geometry-as-carve.
 - **Middle-click** any block in the world to **eyedrop** it as the material,
   exact block states included.
-- Blocks with **states** (stairs facing, log axis…) show cyclable property rows
-  under the material.
+- Blocks with **states** (which way stairs face, a log's axis…) show a list for
+  each one under the material.
 
 ## Recent materials
 
-The **RECENT** tab lists your last **10** materials — picked, eyedropped, or
-swapped — newest first, with the active one marked. Click any to use it again.
+The row under the material holds your last ones — picked, eyedropped, or swapped —
+newest first, with the active one outlined. Click any to use it again.
 
 ## Named palettes
 
-Under the **MATERIAL** tab, the **PALETTES** section saves **named material
-sets** — "sandstone set", "nether reds", etc.
+The **Palettes** card saves **named material sets** — "sandstone set", "nether
+reds", etc.
 
-- **+ Save current as palette…** names and stores the current **Paint** palette,
-  or (if that's empty) your recent materials — whichever you've been curating.
-- Each saved palette is a row; click it to **expand its swatches**. Click a
-  swatch to make it the active material.
-- **>P** loads the whole palette into the **Paint tool** (swap your entire noise
-  mix in one click). **x** deletes it.
-- Palettes persist across restarts (ordered, capped at 24).
+- **Save palette** stores the blocks of your **Paint** mix, or (if that's empty)
+  your recent materials, under a name.
+- Click a palette to **see its blocks**; click a block to use it.
+- The **brush** loads the whole palette into the **Paint tool** (swap your entire
+  noise mix in one click). **✕** deletes it.
+- Palettes persist across restarts. There is room for 48.
+- On a server with the plugin, open a palette and press **Share with the team**. What
+  others share is listed under **From the team**; **＋** adds it to your own.
 
 ## Per-tool presets
 
-**Sculpt**, **Paint**, and **Biome** each have **three preset slots** on the
-Tool Options title bar:
+**Sculpt**, **Paint**, and **Biome** each have **three preset slots** at the top
+of their settings:
 
 - Click an **empty** slot to save the current setup.
 - Click a **filled** slot to load it.
-- Click **+** first to arm an **overwrite** of a filled slot.
+- Click the **disk**, then a number, to **save over** a filled slot.
 
 A preset captures that tool's knobs (radius, strength, shape, falloff, mode,
 palette, etc.).

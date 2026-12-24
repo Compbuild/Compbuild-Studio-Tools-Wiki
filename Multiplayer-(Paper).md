@@ -34,7 +34,7 @@ only read your view of the world.
   exact.
 - Large edits apply spread across ticks (`blocks-per-tick`) so the server never
   stalls; you get a progress overlay and an honest changed-block count.
-- **Ctrl+Z / Ctrl+Y** send undo/redo requests; the server replays *your*
+- **Ctrl+Z / Ctrl+Y** and clicks in the history list send undo/redo requests; the server replays *your*
   per-player history.
 
 ## Region protection (WorldGuard)
@@ -57,10 +57,76 @@ This makes the plugin safe to grant on servers that use regions.
 | --- | ------- | ------- |
 | `max-blocks-per-edit` | 1000000 | Hard per-edit ceiling; larger edits are rejected before any change. |
 | `blocks-per-tick` | 6000 | Apply rate; lower = smoother TPS/client FPS during edits (slower to finish), higher = faster but burstier. |
-| `history-max-entries` | 24 | Per-player undo depth. |
+| `history-max-entries` | 100 | Per-player undo depth. |
 | `history-max-mb` | 256 | Per-player history memory cap. |
 | `edit-timeout-ticks` | 600 | Discard half-uploaded edits after this long. |
 | `respect-regions` | true | Honour WorldGuard region build permissions. |
+| `camera-through-blocks` | true | Let the editor's camera fly through blocks and at full speed, for players in Creative with `compbuild.edit` while their editor is open. Off: it slides along walls. Other plugins still see and can refuse every move. |
+
+### What copying takes along
+
+| Key under `copying` | Default | Meaning |
+| --- | ------- | ------- |
+| `block-contents` | true | Chest contents, sign text, banners and so on. This also copies items. |
+| `max-entities` | 500 | The most entities in one copy (up to 10000). 0 turns copying entities off. |
+
+WorldGuard is asked where a copy is made and again where it is pasted. Command
+blocks, structure blocks and jigsaws arrive empty for players who may not use
+command blocks.
+
+### Building together
+
+| Key | Default | Meaning |
+| --- | ------- | ------- |
+| `edit-displays` | true | Moving, turning, resizing, making and deleting block and item displays, with `compbuild.edit`. |
+| `show-builders` | true | Shows builders the boxes that others are selecting or pasting, with their names. |
+| `shared-library.enabled` | true | Schematics and palettes that everyone shares. |
+| `shared-library.max-file-kb` | 2048 | The largest file (1 to 32768). |
+| `shared-library.max-total-mb` | 256 | How much all of them may take together. |
+
+**Other builders.** Only players with `compbuild.edit` see and are seen, only in the same
+world, and only while their editor is open or Live Edit is on. Players that another
+plugin hides stay hidden. Anyone can switch it off for themselves under Settings.
+Clicking a name in the **Views** menu takes you there.
+
+**The library** is in `plugins/CompbuildStudioTools/library/`: `schematics/` holds
+`.schem` files, `palettes/` text files with one block on each line. You can put files
+there by hand; they show up the next time someone opens the library. `index.txt` says
+who shared what.
+
+| Permission | Allows |
+| --- | --- |
+| `compbuild.library.read` | Seeing and using them. Part of `compbuild.edit`. |
+| `compbuild.library.write` | Sharing, and replacing or removing one's own. Part of `compbuild.edit`. |
+| `compbuild.library.manage` | Replacing or removing anyone's. Operators have it. |
+
+To let someone use the library without adding to it, set
+`compbuild.library.write` to `false` for them.
+
+**Displays** are checked like blocks: the server looks at distance, the world's edge and
+WorldGuard, both where a display is and where it goes.
+
+### Quick Tools
+
+Permission: **`compbuild.quick`** (part of `compbuild.edit`, default **op**). Give
+only this node to builders who should have the small helpers but not the editor.
+
+| Key under `quick-tools` | Default | Meaning |
+| --- | ------- | ------- |
+| `enabled` | true | Quick Tools on this server at all. |
+| `require-creative` | true | Only in Creative mode. Off means free blocks in any mode. |
+| `max-reach` | 32 | Farthest that Extended Reach and Air Place go (5–64). |
+| `max-mirror-distance` | 128 | Farthest a mirrored block may be from the player. |
+| `max-flight-speed` | 8 | Highest flying speed, in times the normal one (1–10). |
+| `blocks-per-second` | 600 | How many blocks one player may change each second. |
+| `max-frozen-blocks` | 100000 | How many blocks per world may be frozen. |
+| `notify-other-plugins` | true | Fires the normal place and break events, so protection and logging plugins see every block and can refuse it. |
+| `disabled-tools` | `[]` | Tools nobody may use, for example `[free-place, reach]`. |
+
+The server decides about every single block: permission, game mode, distance,
+speed, world border, loaded chunks, WorldGuard and other plugins. Refused blocks
+are put right on the player's screen at once. Frozen blocks are kept in
+`plugins/CompbuildStudioTools/frozen/` and survive restarts.
 
 ## Troubleshooting the handshake
 
@@ -87,11 +153,17 @@ chain — each side leaves a breadcrumb:
 
 ## Honest limitations
 
-- **Block entities carry no NBT** — a pasted chest/sign arrives empty.
+- **Contents and entities stay on the server** — a copy made on another server, or
+  a `.schem` file, brings only blocks.
 - **The Biome tool** uses vanilla `/fillbiome`, so it needs vanilla command
   permission (op) independent of the plugin.
 - **History is per-session** — leaving the server clears your server-side undo.
-- Edits target loaded chunks (what you can see).
+  Each entry remembers its world, so undo replays where the edit happened.
+- **Loaded chunks only** — blocks in unloaded chunks or outside the world
+  border are skipped and counted in the result (move closer and retry).
+- **Exact placement** — on a server, fences/walls/panes at the edge of an
+  edit re-connect to the surrounding blocks the next time a neighbour changes
+  (singleplayer re-connects them immediately).
 - **Fabric multiplayer servers** aren't covered by a companion yet — the
   protocol is platform-neutral, so a Fabric server module could follow.
 

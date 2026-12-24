@@ -5,21 +5,31 @@ An original, in-game **CAD-style world editor** for **Minecraft Java 1.21.11
 history, and a clean monochrome/orange UI. Build fast in singleplayer, or on a
 Paper server with the companion plugin.
 
-> **Beta build — expect bugs, and more tools and fixes are still coming.**
+> **5.0.0-beta — expect bugs, and more tools and fixes are still coming.**
+
+**New in 5.0:** [connected, lasso and combined selections](Tools#more-than-a-box),
+[your last copies](Tools#your-last-copies), [symmetry](Tools#symmetry),
+[displays](Tools#display), [measuring](Tools#measure),
+[saved views](Top-Bar-&-Settings#views), a history you can click, and
+[building together](Multiplayer-(Paper)#building-together) on servers.
 
 ---
 
 ## What it does
 
-- **Selections & block ops** — box-select, fill, delete, replace, copy/cut/paste,
-  all undoable.
+- **Selections & block ops** — select a box, everything connected to a block, or what
+  you draw around; then fill, delete, replace, copy, cut and paste, all undoable.
+- **Clipboard** — takes chest contents, signs and entities along, and keeps your last
+  ten copies.
+- **Symmetry** — build one side, and the other sides follow.
+- **Displays** — move, turn and resize block and item displays by hand.
 - **Terrain sculpting** — twelve brush moves (Raise, Smooth, Cliff, …) that
   reuse the terrain's own materials, plus a two-point **Slope** you paint.
 - **Painting** — re-skin surfaces or fill volumes with a single material,
   a weighted **noise palette**, or a **gradient**.
 - **Scatter** — paint trees, rocks, foliage and props across terrain with a
   weighted palette, density, spacing, clump blobs, masks, and a live preview.
-- **Paths** — roads, walls, drapes, smooth curves, and clipboard **stamps**
+- **Paths** — flat paths, walls, drapes, smooth curves, and clipboard **stamps**
   along clicked points, with a live textured preview.
 - **Geometry** — exact shapes (lines, circles, spheres, domes, cylinders…)
   from a few points.
@@ -28,10 +38,14 @@ Paper server with the companion plugin.
 - **Biomes** — paint biomes with the same noise patterns, undoably.
 - **Schematics** — import/export `.schem` / `.schematic` through a 3-D
   thumbnail browser with in-editor folders, icons, and favorites.
+- **Quick Tools** — sixteen small helpers for building by hand: fast placing and
+  breaking, mirroring, air and free placement, rotating, swapping, faster flight
+  and more. No editor needed.
 - **Materials** — searchable picker (Air included), recent materials, and
   **named palettes** you save and reuse.
 - **Multiplayer** — a **Paper server plugin** applies edits with authority,
-  server-side undo, permissions, and optional **WorldGuard** region respect.
+  server-side undo, permissions, and optional **WorldGuard** region respect. See where
+  your teammates are building, and share schematics and palettes with them.
 
 ---
 
@@ -40,11 +54,12 @@ Paper server with the companion plugin.
 - **[[Installation]]** — get the mod (and, for servers, the plugin) running.
 - **[[Getting Started]]** — open the editor and make your first edit.
 - **[[Controls]]** — every key and click.
+- **[[Quick Tools]]** — helpers for building by hand, without the editor.
 - **[[Tools]]** — the full tool reference.
 - **[[Materials, Palettes & Presets]]** — materials, Air, recents, palettes, presets.
 - **[[Schematics]]** — import/export builds.
 - **[[Multiplayer (Paper)]]** — server setup, WorldGuard, config, troubleshooting.
-- **[[Top Bar & Settings]]** — the File/Edit/Settings/Help menus.
+- **[[Top Bar & Settings]]** — the File/Edit/Views/Settings/Help menus.
 - **[[FAQ]]** — common questions.
 
 ---

@@ -31,20 +31,37 @@ The **File** menu (top bar) imports and exports builds through the
 Icons and favorites are saved in `schematics/.compbuild-index.json`, so they
 persist between sessions and travel with the folder.
 
+### Shared with the team
+
+On a server with the plugin (5.0 or newer), the **Team** button shows what everyone
+has shared there, with pictures. Pick one and press **Import**. To share your own,
+pick a file and press **Share with the team**, or switch that on when you save a
+clipboard.
+
+Only who shared a file can replace or remove it, and players with
+`compbuild.library.manage`. Removing asks you to click twice. See
+[Multiplayer](Multiplayer-(Paper)#building-together).
+
 ## Export
 
 **File → Save clipboard as .schem…** asks for a **name** and writes a **Sponge
-v2 `.schem`** (the widely-supported schematic format). The clipboard card shows the
-name, and its thumbnail matches what you'd paste — including the Transform
-tool's pending rotation/scale.
+v2 `.schem`** (the widely-supported schematic format). Names can be in any
+language. The dialog shows the exact file it will write, and if that name is
+already taken it says **Replaces …** and the button turns into **Replace** — no
+silent overwrites. Files are written to a temporary file first and swapped in,
+so a crash mid-save never leaves a broken schematic behind. The clipboard card
+shows the name, and its thumbnail matches what you'd paste — including the
+Transform tool's pending rotation/scale.
 
 ## Formats & fidelity
 
 - **`.schem`** — Sponge v1–3 read, v2 write. The primary format.
 - **`.schematic`** — legacy format import, best-effort: common building blocks
   map to their modern names; anything unmappable is **skipped and reported**.
-- **Block entities** (chest contents, sign text) are **not** preserved on
-  multiplayer paste — see [[Multiplayer (Paper)]] limitations.
+- **Blocks and their states** (facing, waterlogging, stair shape…) are kept.
+  **Entities** and **what is in blocks** — chest contents, sign text, banner
+  patterns, spawner settings — are **not** saved in the file: those blocks arrive
+  empty. Copying and pasting in the world does take them along.
 
 ## Open the folder
 

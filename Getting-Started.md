@@ -3,7 +3,7 @@
 ## Open the editor
 
 Press **Home** to open the docked editor: a **tool rail** on the left, a
-**Tool Options** panel on the right, and a status bar. The world stays visible
+panel with its settings on the right, and a status bar. The world stays visible
 behind the panels — it's a viewport, not a menu. Press **Esc** or **Home**
 again to close it (and the in-world selection/clipboard visuals vanish while
 it's closed — they come back when you reopen).
@@ -16,8 +16,8 @@ While the editor is open you're either **flying/looking** or using the
 - **Move the mouse** to look around (free camera). **W A S D** move,
   **Space / Shift** go up/down, **Left-Ctrl** is faster.
 - Press **Esc** (or tap **Left-Alt**) to release the **cursor** so you can click
-  panels and blocks. **Esc** again returns to flying; a third **Esc** closes the
-  editor.
+  panels and blocks. Tap **Left-Alt** again, or click **Look around** at the
+  bottom, to go back to flying. **Esc** with the cursor out closes the editor.
 
 There's no crosshair — the **block you're aiming at is outlined**, and that's
 your pointer. Terrain/paint tools show a **brush ring** there too.
@@ -43,18 +43,17 @@ your pointer. Terrain/paint tools show a **brush ring** there too.
 
 ## Pick a material
 
-Open the **MATERIAL** tab (top-right) and click the material row to open the
-**picker** — type to search, click a block. **Air is the first entry** (it
-erases). Your last 10 materials live in the **RECENT** tab, and you can save
-**named palettes** — see **[[Materials, Palettes & Presets]]**.
+Click the block at the top of the right panel to open the **picker** — type to
+search, click a block. **Air is the first entry** (it erases). Your recent
+materials sit in a row below it, and you can save **named palettes** — see **[[Materials, Palettes & Presets]]**.
 
 ## Try a tool
 
-Click a tool in the rail (hover any icon for its name), then read its
-one‑line **?** description on the Tool Options title bar. Good first tools:
+Click a tool in the rail, then press the **?** next to its name on the right to
+read what it does. Good first tools:
 
 - **Sculpt** — point at the ground and click/hold to raise terrain.
-- **Path** — click points to lay a road; **Build path** commits it.
+- **Path** — click points to lay it out; **Build path** builds it.
 - **Transform** — copy something, then rotate/scale the ghost and click to place.
 
 Full details in **[[Tools]]** and **[[Controls]]**.

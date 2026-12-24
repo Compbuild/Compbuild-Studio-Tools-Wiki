@@ -26,7 +26,7 @@ section{scroll-margin-top:20px;padding-bottom:28px;margin-bottom:28px;border-bot
 section:last-child{border-bottom:none}
 h1{font-size:30px;margin:.2em 0 .5em;line-height:1.2}
 h2{font-size:22px;margin:1.4em 0 .5em;padding-top:.2em}
-h3{font-size:17px;margin:1.2em 0 .4em;color:#cfd4de}
+h3{font-size:17px;margin:1.2em 0 .4em;color:var(--fg)}
 h1,h2,h3{scroll-margin-top:20px}
 p{margin:.7em 0}
 ul,ol{padding-left:1.4em}
@@ -34,7 +34,7 @@ li{margin:.25em 0}
 code{background:var(--code);border:1px solid var(--border);border-radius:4px;padding:.1em .35em;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 pre{background:var(--code);border:1px solid var(--border);border-radius:9px;padding:14px 16px;overflow-x:auto}
 pre code{background:none;border:none;padding:0}
-blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0;color:#d7dbe3}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0;color:var(--fg)}
 blockquote p{margin:.3em 0}
 table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14px;display:block;overflow-x:auto}
 th,td{border:1px solid var(--border);padding:8px 11px;text-align:left}
@@ -60,30 +60,39 @@ kbd{background:var(--panel2);border:1px solid var(--border);border-bottom-width:
 <div class="topbar"><button id="menu">☰ Menu</button><b>Compbuild Studio Tools</b></div>
 <div class="layout">
 <aside class="side">
-  <div class="brand"><span class="mark"></span><span><b>Compbuild Studio Tools</b><small>Wiki · v4.0.0-beta</small></span></div>
-  <nav><a href="#home">Compbuild Studio Tools</a><a href="#installation">Installation</a><a href="#getting-started">Getting Started</a><a href="#controls">Controls</a><a href="#tools">Tools</a><a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a><a href="#top-bar-settings">Top Bar &amp; Settings</a><a href="#schematics">Schematics</a><a href="#multiplayer-paper">Multiplayer (Paper)</a><a href="#faq">FAQ</a></nav>
+  <div class="brand"><span class="mark"></span><span><b>Compbuild Studio Tools</b><small>Wiki · v5.0.0-beta</small></span></div>
+  <nav><a href="#home">Home</a><a href="#installation">Installation</a><a href="#getting-started">Getting Started</a><a href="#controls">Controls</a><a href="#quick-tools">Quick Tools</a><a href="#tools">Tools</a><a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a><a href="#schematics">Schematics</a><a href="#top-bar-settings">Top Bar &amp; Settings</a><a href="#languages">Languages</a><a href="#multiplayer-paper">Multiplayer (Paper)</a><a href="#faq">FAQ</a></nav>
 </aside>
 <main>
-<section id="home"><div class="page"><h1 id="compbuild-studio-tools">Compbuild Studio Tools</h1>
+<section id="home"><div class="page"><h1 id="home--compbuild-studio-tools">Compbuild Studio Tools</h1>
 <p>An original, in-game <strong>CAD-style world editor</strong> for <strong>Minecraft Java 1.21.11
 (Fabric)</strong> — a docked editor with a tool rail, live previews, reversible
 history, and a clean monochrome/orange UI. Build fast in singleplayer, or on a
 Paper server with the companion plugin.</p>
 <blockquote>
-<p><strong>Beta build — expect bugs, and more tools and fixes are still coming.</strong></p>
+<p><strong>5.0.0-beta — expect bugs, and more tools and fixes are still coming.</strong></p>
 </blockquote>
+<p><strong>New in 5.0:</strong> <a href="#tools--more-than-a-box">connected, lasso and combined selections</a>,
+<a href="#tools--your-last-copies">your last copies</a>, <a href="#tools--symmetry">symmetry</a>,
+<a href="#tools--display">displays</a>, <a href="#tools--measure">measuring</a>,
+<a href="#top-bar-settings--views">saved views</a>, a history you can click, and
+<a href="#multiplayer-paper--building-together">building together</a> on servers.</p>
 <hr />
-<h2 id="what-it-does">What it does</h2>
+<h2 id="home--what-it-does">What it does</h2>
 <ul>
-<li><strong>Selections &amp; block ops</strong> — box-select, fill, delete, replace, copy/cut/paste,
-  all undoable.</li>
+<li><strong>Selections &amp; block ops</strong> — select a box, everything connected to a block, or what
+  you draw around; then fill, delete, replace, copy, cut and paste, all undoable.</li>
+<li><strong>Clipboard</strong> — takes chest contents, signs and entities along, and keeps your last
+  ten copies.</li>
+<li><strong>Symmetry</strong> — build one side, and the other sides follow.</li>
+<li><strong>Displays</strong> — move, turn and resize block and item displays by hand.</li>
 <li><strong>Terrain sculpting</strong> — twelve brush moves (Raise, Smooth, Cliff, …) that
   reuse the terrain's own materials, plus a two-point <strong>Slope</strong> you paint.</li>
 <li><strong>Painting</strong> — re-skin surfaces or fill volumes with a single material,
   a weighted <strong>noise palette</strong>, or a <strong>gradient</strong>.</li>
 <li><strong>Scatter</strong> — paint trees, rocks, foliage and props across terrain with a
   weighted palette, density, spacing, clump blobs, masks, and a live preview.</li>
-<li><strong>Paths</strong> — roads, walls, drapes, smooth curves, and clipboard <strong>stamps</strong>
+<li><strong>Paths</strong> — flat paths, walls, drapes, smooth curves, and clipboard <strong>stamps</strong>
   along clicked points, with a live textured preview.</li>
 <li><strong>Geometry</strong> — exact shapes (lines, circles, spheres, domes, cylinders…)
   from a few points.</li>
@@ -92,26 +101,31 @@ Paper server with the companion plugin.</p>
 <li><strong>Biomes</strong> — paint biomes with the same noise patterns, undoably.</li>
 <li><strong>Schematics</strong> — import/export <code>.schem</code> / <code>.schematic</code> through a 3-D
   thumbnail browser with in-editor folders, icons, and favorites.</li>
+<li><strong>Quick Tools</strong> — sixteen small helpers for building by hand: fast placing and
+  breaking, mirroring, air and free placement, rotating, swapping, faster flight
+  and more. No editor needed.</li>
 <li><strong>Materials</strong> — searchable picker (Air included), recent materials, and
   <strong>named palettes</strong> you save and reuse.</li>
 <li><strong>Multiplayer</strong> — a <strong>Paper server plugin</strong> applies edits with authority,
-  server-side undo, permissions, and optional <strong>WorldGuard</strong> region respect.</li>
+  server-side undo, permissions, and optional <strong>WorldGuard</strong> region respect. See where
+  your teammates are building, and share schematics and palettes with them.</li>
 </ul>
 <hr />
-<h2 id="start-here">Start here</h2>
+<h2 id="home--start-here">Start here</h2>
 <ul>
 <li><strong><a href="#installation">Installation</a></strong> — get the mod (and, for servers, the plugin) running.</li>
 <li><strong><a href="#getting-started">Getting Started</a></strong> — open the editor and make your first edit.</li>
 <li><strong><a href="#controls">Controls</a></strong> — every key and click.</li>
+<li><strong><a href="#quick-tools">Quick Tools</a></strong> — helpers for building by hand, without the editor.</li>
 <li><strong><a href="#tools">Tools</a></strong> — the full tool reference.</li>
-<li><strong><a href="Materials, Palettes &amp; Presets">Materials, Palettes &amp; Presets</a></strong> — materials, Air, recents, palettes, presets.</li>
+<li><strong><a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a></strong> — materials, Air, recents, palettes, presets.</li>
 <li><strong><a href="#schematics">Schematics</a></strong> — import/export builds.</li>
 <li><strong><a href="#multiplayer-paper">Multiplayer (Paper)</a></strong> — server setup, WorldGuard, config, troubleshooting.</li>
-<li><strong><a href="Top Bar &amp; Settings">Top Bar &amp; Settings</a></strong> — the File/Edit/Settings/Help menus.</li>
+<li><strong><a href="#top-bar-settings">Top Bar &amp; Settings</a></strong> — the File/Edit/Views/Settings/Help menus.</li>
 <li><strong><a href="#faq">FAQ</a></strong> — common questions.</li>
 </ul>
 <hr />
-<h2 id="requirements">Requirements</h2>
+<h2 id="home--requirements">Requirements</h2>
 <table>
 <thead>
 <tr>
@@ -137,7 +151,8 @@ Paper server with the companion plugin.</p>
 <td>Paper/Spigot 1.21.x for multiplayer</td>
 </tr>
 </tbody>
-</table></div></section><section id="installation"><div class="page"><h1 id="installation">Installation</h1>
+</table></div></section>
+<section id="installation"><div class="page"><h1 id="installation--installation">Installation</h1>
 <p>There are two jars. Most players only need the <strong>client mod</strong>. The <strong>Paper
 plugin</strong> is only for editing on a multiplayer server.</p>
 <table>
@@ -163,7 +178,7 @@ plugin</strong> is only for editing on a multiplayer server.</p>
 </table>
 <p>Both jars are built together, so they always share a wire protocol — see
 <a href="#faq">FAQ</a> on version compatibility.</p>
-<h2 id="client-mod-players">Client mod (players)</h2>
+<h2 id="installation--client-mod-players">Client mod (players)</h2>
 <ol>
 <li>Install <strong>Fabric Loader</strong> (≥ 0.19.3) for Minecraft <strong>1.21.11</strong>, and
    <strong><a href="https://modrinth.com/mod/fabric-api">Fabric API</a></strong>.</li>
@@ -177,12 +192,12 @@ plugin</strong> is only for editing on a multiplayer server.</p>
 <p><strong>Confirm it loaded:</strong> the log prints
 <code>Compbuild net: multiplayer bridge registered on channel compbuild:edit1 …</code>
 at startup, and <strong>Home</strong> opens the docked editor.</p>
-<h3 id="downloading-a-build">Downloading a build</h3>
+<h3 id="installation--downloading-a-build">Downloading a build</h3>
 <p>Grab the jars from the repository's <strong>GitHub Actions</strong> — open the latest green
 run and download the <code>compbuild-studio-tools-jar</code> (client) and
 <code>compbuild-studio-tools-paper-jar</code> (plugin) artifacts. Artifacts are <strong>zips</strong>;
 unzip and use the <code>.jar</code> inside (putting the zip in <code>mods/</code> does nothing).</p>
-<h2 id="paper-plugin-servers">Paper plugin (servers)</h2>
+<h2 id="installation--paper-plugin-servers">Paper plugin (servers)</h2>
 <p>See <strong><a href="#multiplayer-paper">Multiplayer (Paper)</a></strong> for the full setup, but in short:</p>
 <ol>
 <li>Put <code>compbuild-studio-tools-paper-&lt;version&gt;.jar</code> in the server's <code>plugins/</code>.</li>
@@ -191,32 +206,33 @@ unzip and use the <code>.jar</code> inside (putting the zip in <code>mods/</code
 <li>Grant editors the <strong><code>compbuild.edit</code></strong> permission (default: op).</li>
 <li>Join with the client mod installed — chat shows <strong>"Server link active"</strong>.</li>
 </ol>
-<h2 id="compatibility">Compatibility</h2>
+<h2 id="installation--compatibility">Compatibility</h2>
 <ul>
 <li><strong>Minecraft:</strong> 1.21.11 (Java). Other versions are not supported.</li>
 <li><strong>Java:</strong> 21+ (required by Minecraft 1.21).</li>
 <li><strong>Singleplayer</strong> works out of the box. <strong>Multiplayer</strong> needs the Paper plugin
   (see <a href="#multiplayer-paper">Multiplayer (Paper)</a>).</li>
-</ul></div></section><section id="getting-started"><div class="page"><h1 id="getting-started">Getting Started</h1>
-<h2 id="open-the-editor">Open the editor</h2>
+</ul></div></section>
+<section id="getting-started"><div class="page"><h1 id="getting-started--getting-started">Getting Started</h1>
+<h2 id="getting-started--open-the-editor">Open the editor</h2>
 <p>Press <strong>Home</strong> to open the docked editor: a <strong>tool rail</strong> on the left, a
-<strong>Tool Options</strong> panel on the right, and a status bar. The world stays visible
+panel with its settings on the right, and a status bar. The world stays visible
 behind the panels — it's a viewport, not a menu. Press <strong>Esc</strong> or <strong>Home</strong>
 again to close it (and the in-world selection/clipboard visuals vanish while
 it's closed — they come back when you reopen).</p>
-<h2 id="look-vs-cursor">Look vs. cursor</h2>
+<h2 id="getting-started--look-vs-cursor">Look vs. cursor</h2>
 <p>While the editor is open you're either <strong>flying/looking</strong> or using the
 <strong>cursor</strong>:</p>
 <ul>
 <li><strong>Move the mouse</strong> to look around (free camera). <strong>W A S D</strong> move,
   <strong>Space / Shift</strong> go up/down, <strong>Left-Ctrl</strong> is faster.</li>
 <li>Press <strong>Esc</strong> (or tap <strong>Left-Alt</strong>) to release the <strong>cursor</strong> so you can click
-  panels and blocks. <strong>Esc</strong> again returns to flying; a third <strong>Esc</strong> closes the
-  editor.</li>
+  panels and blocks. Tap <strong>Left-Alt</strong> again, or click <strong>Look around</strong> at the
+  bottom, to go back to flying. <strong>Esc</strong> with the cursor out closes the editor.</li>
 </ul>
 <p>There's no crosshair — the <strong>block you're aiming at is outlined</strong>, and that's
 your pointer. Terrain/paint tools show a <strong>brush ring</strong> there too.</p>
-<h2 id="your-first-edits">Your first edits</h2>
+<h2 id="getting-started--your-first-edits">Your first edits</h2>
 <p><strong>Fill a box</strong></p>
 <ol>
 <li>Aim at one corner block and press <strong>B</strong> (or click it in cursor mode).</li>
@@ -234,26 +250,26 @@ your pointer. Terrain/paint tools show a <strong>brush ring</strong> there too.<
 <ul>
 <li><strong>Ctrl+Z</strong> undoes; <strong>Ctrl+Y</strong> redoes. Every edit is reversible.</li>
 </ul>
-<h2 id="pick-a-material">Pick a material</h2>
-<p>Open the <strong>MATERIAL</strong> tab (top-right) and click the material row to open the
-<strong>picker</strong> — type to search, click a block. <strong>Air is the first entry</strong> (it
-erases). Your last 10 materials live in the <strong>RECENT</strong> tab, and you can save
-<strong>named palettes</strong> — see <strong><a href="Materials, Palettes &amp; Presets">Materials, Palettes &amp; Presets</a></strong>.</p>
-<h2 id="try-a-tool">Try a tool</h2>
-<p>Click a tool in the rail (hover any icon for its name), then read its
-one‑line <strong>?</strong> description on the Tool Options title bar. Good first tools:</p>
+<h2 id="getting-started--pick-a-material">Pick a material</h2>
+<p>Click the block at the top of the right panel to open the <strong>picker</strong> — type to
+search, click a block. <strong>Air is the first entry</strong> (it erases). Your recent
+materials sit in a row below it, and you can save <strong>named palettes</strong> — see <strong><a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a></strong>.</p>
+<h2 id="getting-started--try-a-tool">Try a tool</h2>
+<p>Click a tool in the rail, then press the <strong>?</strong> next to its name on the right to
+read what it does. Good first tools:</p>
 <ul>
 <li><strong>Sculpt</strong> — point at the ground and click/hold to raise terrain.</li>
-<li><strong>Path</strong> — click points to lay a road; <strong>Build path</strong> commits it.</li>
+<li><strong>Path</strong> — click points to lay it out; <strong>Build path</strong> builds it.</li>
 <li><strong>Transform</strong> — copy something, then rotate/scale the ghost and click to place.</li>
 </ul>
 <p>Full details in <strong><a href="#tools">Tools</a></strong> and <strong><a href="#controls">Controls</a></strong>.</p>
-<h2 id="next-steps">Next steps</h2>
+<h2 id="getting-started--next-steps">Next steps</h2>
 <ul>
 <li><strong><a href="#controls">Controls</a></strong> — the complete key/mouse reference.</li>
 <li><strong><a href="#schematics">Schematics</a></strong> — import and export builds.</li>
 <li><strong><a href="#multiplayer-paper">Multiplayer (Paper)</a></strong> — edit on a server.</li>
-</ul></div></section><section id="controls"><div class="page"><h1 id="controls">Controls</h1>
+</ul></div></section>
+<section id="controls"><div class="page"><h1 id="controls--controls">Controls</h1>
 <p>All keys are rebindable in <strong>Options → Controls → Studio Tools</strong> (the mod has
 its own dedicated category, separate from the vanilla binds). Defaults:</p>
 <table>
@@ -300,12 +316,83 @@ its own dedicated category, separate from the vanilla binds). Defaults:</p>
 <td><strong>Ctrl + Y</strong></td>
 <td>Redo</td>
 </tr>
+<tr>
+<td><strong>H</strong> (Path tool)</td>
+<td>Preview style: Tinted, Textured, Outline</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Fill</strong> and <strong>Replace</strong> are <strong>unbound by default</strong> (R/F now rotate/flip the
 clipboard) — they're on the <strong>Edit</strong> menu and <strong>ACTIONS</strong> panel, and you can
 bind them to any key in Options → Controls.</p>
-<h2 id="navigation-editor-open">Navigation (editor open)</h2>
+<p><strong>B, G, C, V, R and F act in the world only while Live Edit is on</strong> (tap
+<strong>Alt</strong> to step into the Studio Tools slot beside your hotbar). During ordinary
+play they do nothing, so the vanilla keys they share — <strong>F</strong> swap offhand,
+<strong>C</strong> save hotbar — keep working as usual, and while Live Edit is on the Studio
+Tools action wins the key so you never trigger both. <strong>Ctrl + Z / Ctrl + Y</strong>
+work everywhere. Undo history is kept <strong>per dimension</strong> and cleared when you
+leave the world, so an undo never touches a different world.</p>
+<p><strong>R</strong> opens <a href="#quick-tools">Quick Tools</a> during ordinary play. While Live Edit is on it rotates
+the clipboard instead.</p>
+<h3 id="controls--typing-names-and-searches">Typing names and searches</h3>
+<p>Text boxes (schematic name, new folder, Text tool, palette name, material
+search) type exactly what your keyboard layout produces — capitals,
+punctuation, accents and non-Latin scripts all work. <strong>Ctrl + V</strong> pastes,
+<strong>Ctrl + Backspace</strong> deletes a word, <strong>Delete</strong> or <strong>Ctrl + A</strong> clears the
+box, <strong>Enter</strong> confirms and <strong>Esc</strong> cancels. The Text tool only accepts
+characters its block font can draw, so nothing you type silently disappears.</p>
+<h2 id="controls--inside-the-editor">Inside the editor</h2>
+<p><strong>Ctrl + C / X / V / Z / Y</strong> copy, cut, paste, undo and redo. <strong>Delete</strong>
+deletes the selection (in Path/Geometry it removes the picked points). Your Studio Tools
+bindings work here too — <strong>G</strong> deletes, <strong>R</strong> rotates and <strong>F</strong> flips the
+clipboard, plus Fill/Replace if bound — and the key that opens the editor also
+closes it. The <strong>Edit</strong> menu lists each action with the key as you've bound it.</p>
+<h2 id="controls--moving-things-editor-open">Moving things (editor open)</h2>
+<p>The same for path points, geometry points, selections (Select tool) and planted
+clipboards:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Click</strong>, move, <strong>click</strong></td>
+<td>Pick up, carry along the ground, drop (dragging works too)</td>
+</tr>
+<tr>
+<td><strong>Click an arrow</strong></td>
+<td>Move along that direction only</td>
+</tr>
+<tr>
+<td><strong>Wheel</strong> while moving</td>
+<td>Up / down</td>
+</tr>
+<tr>
+<td><strong>Shift</strong> while moving</td>
+<td>Straight line</td>
+</tr>
+<tr>
+<td><strong>Esc</strong> or <strong>right-click</strong></td>
+<td>Put it back</td>
+</tr>
+<tr>
+<td><strong>Arrow keys</strong>, <strong>Page Up / Down</strong></td>
+<td>Nudge by one block; with <strong>Shift</strong>, by eight</td>
+</tr>
+<tr>
+<td><strong>Shift + click</strong> a point</td>
+<td>Pick several points</td>
+</tr>
+<tr>
+<td><strong>Double-click</strong> a point</td>
+<td>Pick up all the points</td>
+</tr>
+</tbody>
+</table>
+<h2 id="controls--navigation-editor-open">Navigation (editor open)</h2>
 <table>
 <thead>
 <tr>
@@ -336,11 +423,15 @@ bind them to any key in Options → Controls.</p>
 </tr>
 <tr>
 <td><strong>Left-Ctrl</strong></td>
-<td>Move faster</td>
+<td>Three times as fast while held</td>
 </tr>
 <tr>
-<td><strong>Mouse wheel</strong></td>
-<td>Fly speed (or brush/path size in those tools)</td>
+<td><strong>Mouse wheel</strong> while flying</td>
+<td><strong>Flying speed</strong>, with every tool (0.1× to 32×)</td>
+</tr>
+<tr>
+<td><strong>Mouse wheel</strong> standing still</td>
+<td>Flying speed, or brush/path size in those tools</td>
 </tr>
 <tr>
 <td><strong>Middle-click</strong></td>
@@ -348,13 +439,21 @@ bind them to any key in Options → Controls.</p>
 </tr>
 </tbody>
 </table>
+<p><strong>Flying speed:</strong> hold a movement key and scroll. 1× is Minecraft's normal flying
+speed, 2× is where you start, and 32× crosses a map in seconds. High speeds take a
+moment to build up, so a tap still moves you only a little. The speed is remembered.</p>
+<p><strong>Through blocks:</strong> in Creative mode the camera flies through walls and hills. Close
+the editor inside one and you come out at the nearest place with room. In Survival,
+and on servers that don't allow it, the camera slides along them instead.</p>
 <p>There's no crosshair — the <strong>block you're aiming at is outlined</strong>; that's your
 pointer. To click a tool or panel, release the cursor with <strong>Esc</strong> or <strong>Left-Alt</strong>.</p>
-<p><strong>Chat from the editor:</strong> press <strong>T</strong> (or <strong>/</strong> for a command) to open the
-normal chat screen; reopen the editor afterward with <strong>Home</strong>. Edit feedback
-shows as a short <strong>toast in the status bar</strong> rather than in chat, so the log
-stays clean.</p>
-<h2 id="cursor-mode-clicks">Cursor-mode clicks</h2>
+<p><strong>Chat in the editor:</strong> new messages show at the bottom left and fade as usual.
+Press <strong>T</strong> to scroll back or type, or <strong>/</strong> for a command (or whatever keys you
+use for chat). <strong>Enter</strong> sends and <strong>Esc</strong> cancels; both bring you back to the
+editor as you left it. Turn the messages off under <strong>Settings → Chat</strong>. Edit
+feedback shows as a short <strong>toast in the status bar</strong> rather than in chat, so the
+log stays clean.</p>
+<h2 id="controls--cursor-mode-clicks">Cursor-mode clicks</h2>
 <table>
 <thead>
 <tr>
@@ -372,6 +471,22 @@ stays clean.</p>
 <td>Make a selection box</td>
 </tr>
 <tr>
+<td><strong>Hold and draw</strong> (Lasso)</td>
+<td>Select what you draw around</td>
+</tr>
+<tr>
+<td><strong>Ctrl + click</strong> (Selection)</td>
+<td>Add to the selection</td>
+</tr>
+<tr>
+<td><strong>Ctrl + right-click</strong> (Selection)</td>
+<td>Take away from the selection</td>
+</tr>
+<tr>
+<td><strong>Click a display</strong> (Display)</td>
+<td>Pick it, then pull its arrows, rings or knobs</td>
+</tr>
+<tr>
 <td><strong>Click a carried ghost</strong></td>
 <td><strong>Plant</strong> it — arrows move, ring rotates, check places</td>
 </tr>
@@ -385,7 +500,7 @@ stays clean.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="screen-shortcuts-editor-focused">Screen shortcuts (editor focused)</h2>
+<h2 id="controls--screen-shortcuts-editor-focused">Screen shortcuts (editor focused)</h2>
 <table>
 <thead>
 <tr>
@@ -410,9 +525,17 @@ stays clean.</p>
 <td><strong>Ctrl + Z / Ctrl + Y</strong></td>
 <td>Undo / redo</td>
 </tr>
+<tr>
+<td><strong>Ctrl + D</strong></td>
+<td>Duplicate the picked display</td>
+</tr>
 </tbody>
 </table>
-<h2 id="wheel-modifiers-by-tool">Wheel modifiers by tool</h2>
+<p>To go many steps at once, click an edit in the <strong>History</strong> card.</p>
+<p>The clipboard card's <strong>Air</strong>, <strong>Entities</strong> and <strong>Contents</strong> switches choose what comes
+along: see <a href="#tools--what-a-copy-takes-along">Tools</a>.</p>
+<h2 id="controls--wheel-modifiers-by-tool">Wheel modifiers by tool</h2>
+<p>These apply while you stand still. While you fly, the wheel sets the flying speed.</p>
 <table>
 <thead>
 <tr>
@@ -445,7 +568,13 @@ stays clean.</p>
 <td>Path</td>
 <td>Width</td>
 <td>Height</td>
-<td>Slack / Stamp spacing</td>
+<td>Slack</td>
+</tr>
+<tr>
+<td>Path, repeating the clipboard</td>
+<td>Flying speed</td>
+<td>Flying speed</td>
+<td>Flying speed</td>
 </tr>
 <tr>
 <td>Array</td>
@@ -458,25 +587,196 @@ stays clean.</p>
 <blockquote>
 <p><strong>Tip:</strong> the <strong>Help → Controls</strong> overlay in-game shows this same cheat-sheet
 on one card (Esc or click closes it).</p>
-</blockquote></div></section><section id="tools"><div class="page"><h1 id="tools">Tools</h1>
-<p>The left <strong>rail</strong> holds every tool (hover an icon for its name). The active
-tool's settings appear in the right <strong>Tool Options</strong> panel, whose title bar has
-a <strong>?</strong> button (a short description of the tool) and, for Sculpt/Paint/Biome,
-three <strong>preset slots</strong> — see <a href="Materials, Palettes &amp; Presets">Materials, Palettes &amp; Presets</a>.</p>
-<p>Most numeric values are <strong>draggable sliders</strong> (click the track to jump, drag
-the knob); some use −/＋ steppers or cycle chips. Every control <strong>explains
-itself on hover</strong>.</p>
+</blockquote></div></section>
+<section id="quick-tools"><div class="page"><h1 id="quick-tools--quick-tools">Quick Tools</h1>
+<p>Small helpers for building by hand. You stay in the normal game: no editor, no
+selection, just your hotbar and mouse. Press <strong>R</strong> to open the panel, or the
+<strong>Quick Tools</strong> button at the top right of the editor. <strong>Manual Editor</strong> in the
+panel takes you back.</p>
+<p>Quick Tools work in <strong>Creative mode</strong>, in your own worlds and on servers with the
+Compbuild plugin. On other servers <em>Rapid Place</em>, <em>Rapid Break</em>, <em>Flight</em> and
+<em>Smart Pick</em> still work, because they only do what a player could do by hand. Flight
+stops at four times the normal speed there.</p>
+<h2 id="quick-tools--the-panel">The panel</h2>
+<ul>
+<li><strong>Click</strong> a tool to switch it on or off. Several can be on at once.</li>
+<li><strong>Right-click</strong> a tool, or click its arrow, for its settings. Pointing at a tool
+  is enough to read what it does.</li>
+<li>The <strong>mouse wheel</strong> over a tool changes its speed or distance.</li>
+<li><strong>Tap R</strong> and the panel stays open. <strong>Hold R</strong> and it closes when you let go.</li>
+<li><strong>Turn all off</strong> switches everything off. Press it again to get the same tools
+  back.</li>
+<li><strong>Shortcut</strong> at the bottom of the settings gives a tool a key of its own. You
+  can also set these under <strong>Options → Controls → Studio Tools: Quick Tools</strong>.</li>
+</ul>
+<p>The icons beside your hotbar show what is on. A dimmed icon means that tool is
+waiting for another one. Your tools and settings are remembered.</p>
+<h2 id="quick-tools--the-tools">The tools</h2>
+<h3 id="quick-tools--building">Building</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rapid Place</strong></td>
+<td>Hold right-click to place quickly. Sweep across a surface to cover it.</td>
+</tr>
+<tr>
+<td><strong>Rapid Break</strong></td>
+<td>Hold left-click to remove blocks quickly. Sweeping only takes the layer you started on; rest on one spot to dig deeper.</td>
+</tr>
+<tr>
+<td><strong>Air Place</strong></td>
+<td>Place a block in empty air.</td>
+</tr>
+<tr>
+<td><strong>Free Place</strong></td>
+<td>Place blocks where they normally can't go, such as a torch on leaves. They stay there.</td>
+</tr>
+<tr>
+<td><strong>Surface</strong></td>
+<td>Keep what you build on one flat plane or in one straight line. <em>Auto</em> follows the side of the block you click, or the way you drag.</td>
+</tr>
+<tr>
+<td><strong>Mirror</strong></td>
+<td>Repeats everything you build and break on the other side, across X, Y, Z or all of them. Stairs, doors and signs are turned the right way round.</td>
+</tr>
+<tr>
+<td><strong>Precision</strong></td>
+<td>Point at an edge of a block's face to choose which way the new block looks.</td>
+</tr>
+<tr>
+<td><strong>Lock State</strong></td>
+<td>The next blocks keep the shape and direction of the last one.</td>
+</tr>
+<tr>
+<td><strong>Randomize</strong></td>
+<td>Each block comes from a mix: your hotbar, or blocks you choose with a share for each.</td>
+</tr>
+<tr>
+<td><strong>Freeze Updates</strong></td>
+<td>Blocks you place stay exactly as they are. Sand doesn't fall, fences don't connect, flowers don't pop off. <em>Let blocks update again</em> undoes this around you.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="quick-tools--right-click">Right-click</h3>
+<p>Only one of these can be on at a time, since they all use right-click.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Swap</strong></td>
+<td>Right-click a block to replace it with the one in your hand. Stairs stay stairs that face the same way. Chests and the like still open; sneak to swap them.</td>
+</tr>
+<tr>
+<td><strong>Rotate</strong></td>
+<td>Right-click to turn a block. With <strong>Ctrl</strong> it flips upside down.</td>
+</tr>
+<tr>
+<td><strong>Block States</strong></td>
+<td>Left-click picks what to change, right-click changes it. <strong>Ctrl</strong> goes backwards.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="quick-tools--player">Player</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flight</strong></td>
+<td>Fly up to ten times as fast. <em>Stop at once</em> ends the drifting.</td>
+</tr>
+<tr>
+<td><strong>Extended Reach</strong></td>
+<td>Build and break from up to 64 blocks away.</td>
+</tr>
+<tr>
+<td><strong>Smart Pick</strong></td>
+<td>Picking a block (middle-click) also copies its shape, direction and contents.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quick-tools--undo">Undo</h2>
+<p><strong>Ctrl+Z</strong> and <strong>Ctrl+Y</strong> work while you play. One held click is one step, with
+everything it changed: both sides of a mirror, both halves of a door, and
+anything that popped off because of it. The panel has undo and redo buttons too.</p>
+<h2 id="quick-tools--when-two-tools-dont-fit-together">When two tools don't fit together</h2>
+<p>Switching on a tool that can't work beside another one switches the other one
+off and says why: the three right-click tools, and <em>Precision</em> with <em>Lock State</em>,
+since both choose which way blocks look. A few tools only wait: with <em>Swap</em> on, <em>Air Place</em> has nothing
+to do, so it rests until you switch <em>Swap</em> off.</p>
+<h2 id="quick-tools--on-a-server">On a server</h2>
+<p>The server checks every block. You need the permission <code>compbuild.quick</code>, which
+is part of <code>compbuild.edit</code>. Protected regions, the world border and the server's
+limits on speed and distance all apply. If a block isn't allowed, it is put back
+on your screen right away. See <a href="#multiplayer-paper">Multiplayer (Paper)</a> for the settings.</p></div></section>
+<section id="tools"><div class="page"><h1 id="tools--tools">Tools</h1>
+<p>The left <strong>rail</strong> holds every tool. The active tool's settings appear in the
+<strong>right panel</strong>, with a <strong>?</strong> button (a short description of the tool) and, for
+Sculpt/Paint/Biome, three <strong>preset slots</strong> — see
+<a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a>.</p>
+<p>Numbers are <strong>sliders</strong>: click or drag anywhere along one, or use <strong>−</strong> and <strong>＋</strong>.
+Every control <strong>explains itself on hover</strong>.</p>
 <hr />
-<h2 id="select-pointer">Select (pointer)</h2>
+<h2 id="tools--select-pointer">Select (pointer)</h2>
 <p>The neutral pointer. Aim and click to box-select (first click a corner, second
 completes the box). A carried clipboard can be <strong>planted</strong> and placed here too.
 Clicking away from the selection clears it.</p>
-<h2 id="selection">Selection</h2>
+<h2 id="tools--selection">Selection</h2>
 <p>Two clicks make a box. Drag its <strong>arrows</strong> to move, its <strong>edges</strong> to resize,
-and the gold <strong>ring</strong> to rotate 90°. The right panel shows size/volume, a
-<strong>Confirm selection</strong> button, <strong>New</strong>/<strong>Clear</strong>, and rotate/nudge controls
-under <strong>More…</strong>.</p>
-<h2 id="sculpt-terrain">Sculpt (terrain)</h2>
+and the gold <strong>ring</strong> to rotate 90°. The right panel shows its size and volume,
+with <strong>Confirm selection</strong> and <strong>Clear selection</strong> pinned at the bottom and more
+under <strong>Rotate, flip, nudge</strong>.</p>
+<h3 id="tools--more-than-a-box">More than a box</h3>
+<p>The buttons at the top of the settings choose how you select:</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Box</strong></td>
+<td>Two clicks, corner to corner.</td>
+</tr>
+<tr>
+<td><strong>Connected</strong></td>
+<td>One click selects everything connected to that block: click a roof and you have the whole roof.</td>
+</tr>
+<tr>
+<td><strong>Lasso</strong></td>
+<td>Hold the mouse button and draw around the blocks.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Match</strong> (Connected) decides what counts as connected: <strong>Same</strong> kind of block,
+  <strong>Similar</strong> (planks with their stairs, slabs and fences) or <strong>Any</strong> block that
+  touches. <strong>Reach</strong> is how far from your click it looks.</li>
+<li><strong>Depth</strong> (Lasso) is how many blocks behind the ones you see are taken too.</li>
+</ul>
+<p><strong>Add and take away.</strong> Hold <strong>Ctrl</strong> and click to add to the selection, <strong>Ctrl</strong> and
+right-click to take away, in all three ways. Or press <strong>Add</strong> or <strong>Remove</strong> in the
+panel, so that every click does it.</p>
+<p>Fill, Replace, Delete, Copy, Cut, Move, Walls, Stack, Gradient and Noise fill change
+only what is selected, whatever its shape.</p>
+<h2 id="tools--sculpt-terrain">Sculpt (terrain)</h2>
 <p>Raises, lowers, and reshapes terrain under the brush. Pick a <strong>Type</strong> from the
 grid (icons + hover text), set <strong>Radius</strong> and <strong>Intensity</strong>, then click or
 <strong>hold</strong> on the ground. Sculpting is <strong>terrain-based</strong>: raised ground reuses
@@ -488,7 +788,7 @@ nearest step — low ground <strong>builds up</strong>, high ground <strong>shav
 shapes plateaus rather than only carving) · <strong>Roughen</strong> (light scattered
 pitting) · <strong>Distort</strong> (rolling world-anchored waves) · <strong>Shatter</strong> (break into
 sunken slabs along Voronoi seams) · <strong>Slope</strong> (see below).</p>
-<h3 id="slope">Slope</h3>
+<h3 id="tools--slope">Slope</h3>
 <p>Grades a <strong>finite, tilted rectangular surface</strong> — ideal for roads, highways,
 railways, embankments, retaining walls, canals, mountain passes and runways.
 Best used in <strong>cursor mode</strong> (the tool follows the mouse cursor):</p>
@@ -504,14 +804,14 @@ Best used in <strong>cursor mode</strong> (the tool follows the mouse cursor):</
 <li><strong>Release right-click</strong> to commit the whole surface as one undoable edit.</li>
 <li><strong>Left-click again</strong> to start a new slope.</li>
 </ol>
-<p>The Tool Options panel shows the live <strong>angle</strong>, <strong>height difference (Δh)</strong>,
+<p>The right panel shows the live <strong>angle</strong>, <strong>height difference (Δh)</strong>,
 <strong>run</strong> and <strong>Euclidean distance</strong>, plus a <strong>Width</strong> slider and a <strong>Reset</strong>
 button. Very large slopes are batched into a single efficient edit.</p>
 <p><strong>Falloff</strong> is a curve picker: <strong>Flat</strong>, <strong>Smooth</strong> (rounded dome), <strong>Linear</strong>,
 <strong>Plateau</strong> (flat top then drop), <strong>Spike</strong>, <strong>Round</strong> (spherical cap). <strong>Edge</strong>
 = <strong>Natural</strong> (organically wobbled rim, never a perfect circle) or <strong>Exact</strong>.
 <strong>Stroke</strong> = <strong>Flow</strong> (hold-and-drag continuous) or <strong>Tap</strong> (one apply/click).</p>
-<h2 id="paint">Paint</h2>
+<h2 id="tools--paint">Paint</h2>
 <p>Re-skins the terrain <strong>Surface</strong> (a few layers deep) or fills the brush
 <strong>Volume</strong> with your material.</p>
 <ul>
@@ -521,10 +821,10 @@ button. Very large slopes are batched into a single efficient edit.</p>
   boundary lines) · Blobs (lava-lamp metaballs) · Static (per-block mix) ·
   Scatter (blobs with dithered edges), with a live preview swatch and a <strong>Size</strong>.</li>
 </ul>
-<h2 id="paint-brush">Paint Brush</h2>
+<h2 id="tools--paint-brush">Paint Brush</h2>
 <p>Freehand block placing: paints your material wherever you click or drag, using
 the current brush shape and radius.</p>
-<h2 id="scatter">Scatter</h2>
+<h2 id="tools--scatter">Scatter</h2>
 <p>Scatters objects across terrain <strong>inside the brush</strong> — the natural-detail tool
 for trees, rocks, foliage and props.</p>
 <ul>
@@ -546,11 +846,56 @@ for trees, rocks, foliage and props.</p>
   turning and clumping read true before you paint.</li>
 </ul>
 <p><strong>Paint to place</strong> — each stroke lands as one <strong>undoable</strong> edit (<strong>Ctrl+Z</strong>).</p>
-<h2 id="gradient">Gradient</h2>
+<h2 id="tools--gradient">Gradient</h2>
 <p>A Photoshop-style dithered fade between <strong>two material swatches</strong> (A → B).
 Choose <strong>Linear</strong> or <strong>Radial</strong>, run it along the selection's tallest axis or
 <strong>click two blocks</strong> to aim the fade at any angle, then <strong>Apply</strong>.</p>
-<h2 id="transform-clipboard">Transform (clipboard)</h2>
+<h2 id="tools--symmetry">Symmetry</h2>
+<p>The <strong>Symmetry</strong> card repeats what you do on the other sides, with every tool that
+places blocks, and pastes too.</p>
+<ul>
+<li><strong>2-way</strong> mirrors to the other side, <strong>4-way</strong> to all four, and <strong>Circle</strong> repeats
+  it around a centre, 2 to 16 times.</li>
+<li><strong>Move the centre</strong>, then click a block. <em>On a block</em> suits builds an odd number of
+  blocks wide, <em>Between</em> an even number.</li>
+<li>Stairs, doors and signs turn to match. One <strong>Ctrl+Z</strong> takes back all sides.</li>
+</ul>
+<h2 id="tools--your-last-copies">Your last copies</h2>
+<p>The <strong>Copies</strong> card keeps the last ten things you copied, as small pictures. Click
+one to carry it again. The <strong>pin</strong> in its corner keeps it, also after you leave the
+game (up to 12), and the <strong>✕</strong> forgets it.</p>
+<h2 id="tools--what-a-copy-takes-along">What a copy takes along</h2>
+<p>Three switches on the clipboard card, also under <strong>Actions</strong> in the right panel:</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>On</th>
+<th>Off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Air</strong></td>
+<td>Empty space in the copy clears what is there. Those blocks are outlined in red first.</td>
+<td>Only blocks are pasted, around what is there.</td>
+</tr>
+<tr>
+<td><strong>Entities</strong></td>
+<td>Armor stands, paintings, item frames, animals and other entities come along. Yellow boxes show them.</td>
+<td>They stay behind.</td>
+</tr>
+<tr>
+<td><strong>Contents</strong></td>
+<td>What is in chests and on signs and banners comes along.</td>
+<td>Chests arrive empty, signs blank.</td>
+</tr>
+</tbody>
+</table>
+<p>All three start switched on and are remembered. Copy, cut, paste and move follow
+them, and undo brings everything back. On servers, <strong>Entities</strong> and <strong>Contents</strong> need
+the Compbuild plugin. Players, dropped items and arrows are never copied.</p>
+<h2 id="tools--transform-clipboard">Transform (clipboard)</h2>
 <p>Shapes the <strong>clipboard</strong> before you place it. Copy something, then:</p>
 <ul>
 <li><strong>Rotate</strong> to any angle (15° steps or ±90 chips) — block <em>positions</em> rotate
@@ -560,129 +905,135 @@ Choose <strong>Linear</strong> or <strong>Radial</strong>, run it along the sele
 </ul>
 <p>A textured ghost shows the exact result on top of the block you point at; click
 to place (and place again — settings stay until <strong>Reset</strong>).</p>
-<h2 id="array">Array</h2>
+<h2 id="tools--array">Array</h2>
 <p>Places repeated copies of the clipboard in a line: set the count with
 <strong>Ctrl+wheel</strong>, then click a block to set the step direction/spacing. Air is
-skipped so copies overlay terrain.</p>
-<h2 id="path">Path</h2>
+skipped so copies overlay terrain. Chest contents, signs and entities come along if
+<strong>Contents</strong> and <strong>Entities</strong> are on.</p>
+<h2 id="tools--path">Path</h2>
 <p>Click to drop points; a <strong>live ghost</strong> shows the exact blocks the path will
-place. A bottom-right card holds Type/Width/Height/Slack/Build/Clear.</p>
-<p><strong>Types:</strong> <strong>Line</strong> (1-wide) · <strong>Band</strong> (adjustable-width road/wall) · <strong>Drape</strong>
-(sags like rope; Invert arches) · <strong>Smooth</strong> (curve through every point) ·
-<strong>Curve</strong> (pulled toward interior points) · <strong>Stamp</strong> (repeats the <strong>clipboard</strong>
-at a spacing — copy something first).</p>
-<p>Wheel = width, Shift+wheel = height, Ctrl+wheel = slack/spacing.</p>
-<h2 id="geometry">Geometry</h2>
+place. The settings are in the right panel, with <strong>Build path</strong> pinned at its
+bottom.</p>
+<p><strong>Types:</strong> <strong>Line</strong> (1-wide) · <strong>Band</strong> (adjustable-width path/wall) · <strong>Drape</strong>
+(sags like rope, or arches) · <strong>Smooth</strong> (curve through every point) ·
+<strong>Curve</strong> (pulled toward interior points). Choose <strong>Clipboard</strong> instead of
+<strong>Block</strong> to repeat what you copied end to end.</p>
+<p><strong>Moving points:</strong> click one, move, click again. <strong>Shift+click</strong> picks several,
+a double-click picks up the whole path. See <a href="#controls">Controls</a>.</p>
+<p>Wheel = width, Shift+wheel = height, Ctrl+wheel = slack. When repeating the
+clipboard, the wheel sets your flying speed. While you fly it does so with every tool.</p>
+<p><strong>Preview colours:</strong> green is new, orange replaces a block, and blocks that
+already match are left out. <strong>H</strong> switches Tinted → Textured → Outline.</p>
+<p><strong>After building,</strong> the points and guides stay. Add more and press <strong>Build path</strong>
+again to carry on, or press <strong>New path</strong> to start another. <strong>Ctrl+Z</strong> takes back
+the blocks first, then the points.</p>
+<p><strong>Repeating a copied piece:</strong> copy a piece of path (<strong>C</strong>), pick Path and choose
+<strong>Clipboard</strong>.</p>
+<ol>
+<li>Hover the end of the existing path. It lights up green when your first point
+   will snap to it. Click. The new path starts at that one's height.</li>
+<li>Click along the route; the path runs through your points. <strong>Guides</strong> shows
+   the edges, the direction and a cross-section every few blocks.</li>
+<li>Finish near another path. The marker there says <em>Lines up</em>, or what's off,
+   such as <em>1 too low</em>. <strong>Line up</strong> fixes both ends.</li>
+<li><strong>Build path</strong>. If it runs backwards, change <strong>Facing</strong>; the arrow on the
+   clipboard card shows the direction.</li>
+</ol>
+<p>With <strong>Contents</strong> and <strong>Entities</strong> on, every piece along the path brings its chests,
+signs, armor stands and displays, turned the way the path runs.</p>
+<h2 id="tools--geometry">Geometry</h2>
 <p>Plots exact shapes from a few clicked points — lines, circles, spheres, domes,
-cylinders and more, hollow or filled. <strong>Keep existing</strong> places into air only.</p>
-<h2 id="biome">Biome</h2>
+cylinders and more, hollow or filled. <strong>Keep existing</strong> places into air only.
+Points move like path points and have their own <strong>Ctrl+Z</strong>.</p>
+<h2 id="tools--display">Display</h2>
+<p>Moves, turns and resizes <strong>block and item displays</strong>: blocks and items that can stand
+anywhere, at any angle and in any size.</p>
+<ol>
+<li><strong>Click</strong> a display to pick it. If several ride on each other, each piece is
+   picked by itself.</li>
+<li>Choose <strong>Move</strong>, <strong>Turn</strong> or <strong>Size</strong>, and pull an arrow, a ring or a knob. Pulling a
+   knob resizes that side; the other side stays put.</li>
+<li>Or use <strong>−</strong> and <strong>＋</strong> in the panel, which shows the exact numbers. The <strong>Step</strong>
+   list sets how fine.</li>
+</ol>
+<ul>
+<li><strong>Make one:</strong> press <strong>Block</strong> (the chosen block) or <strong>Item</strong> (what is in your hand),
+  then click where it goes.</li>
+<li><strong>Line up with blocks</strong> moves it to whole blocks, <strong>Set upright</strong> takes every turn
+  away, and <strong>Full size</strong> makes it as large as a normal block.</li>
+<li><strong>Ctrl+D</strong> duplicates, <strong>Delete</strong> deletes, the <strong>arrow keys</strong> and <strong>Page Up / Down</strong>
+  move it one step. Each is one <strong>Ctrl+Z</strong>.</li>
+<li><strong>In Live Edit</strong>, choose the <em>Display entity</em> mode. <strong>Alt+scroll</strong> picks Move, Turn,
+  Tilt, Size or Stretch, and the wheel does it to the display you picked.</li>
+</ul>
+<p>Text displays can be moved and turned, but their text can't be changed here. On a
+server, displays need plugin 5.0 or newer.</p>
+<h2 id="tools--measure">Measure</h2>
+<p>Click two blocks. The panel shows the distance between them, how much higher one is,
+the slope, and how many blocks are in the box around them. <strong>Select</strong> turns that box
+into a selection.</p>
+<h2 id="tools--biome">Biome</h2>
 <p>Paints <strong>biomes</strong> with the same noise patterns as Paint: build a weighted biome
 palette (<strong>+ Biome</strong> opens the chooser), pick Pattern/Size/Radius/Shape, and
-click. Applied via vanilla <code>/fillbiome</code>; each stroke snapshots what it replaced,
+click. Applied via vanilla <code>/fillbiome</code> (so you need permission for that
+command — cheats on in singleplayer, operator on a server); each stroke snapshots what it replaced,
 so <strong>Ctrl+Z paints the old biomes back</strong> while the Biome tool is active.</p>
 <hr />
 <p>Every geometry edit is a single <strong>undoable</strong> operation backed by the same
 tested engine. See <strong><a href="#controls">Controls</a></strong> for keys and <strong><a href="#multiplayer-paper">Multiplayer (Paper)</a></strong>
-for how tools behave on a server.</p></div></section><section id="materials-palettes-presets"><div class="page"><h1 id="materials-palettes-presets">Materials, Palettes &amp; Presets</h1>
-<p>The <strong>right panel</strong> has three tabs: <strong>MATERIAL</strong> (what you place), <strong>RECENT</strong>
-(your last materials), and <strong>PROPS</strong> (the context inspector).</p>
-<h2 id="the-material-picker">The material picker</h2>
-<p>Click the material row (or a gradient swatch, or press the eyedropper) to open
-the picker <strong>as an overlay</strong> — the tools stay visible behind it. <strong>Type to
-search</strong>, click a block to choose it, or click <strong>✕</strong> / outside to close.</p>
+for how tools behave on a server.</p></div></section>
+<section id="materials-palettes-presets"><div class="page"><h1 id="materials-palettes-presets--materials-palettes-presets">Materials, Palettes &amp; Presets</h1>
+<p>The top of the <strong>right panel</strong> shows the block your tools place, with your recent
+ones in a row below it.</p>
+<h2 id="materials-palettes-presets--the-block-picker">The block picker</h2>
+<p>Click the block (or a gradient colour, or <strong>Pick</strong> in the tool rail) to open the
+picker. <strong>Type to search</strong>, click a block to choose it, or click outside, <strong>✕</strong> or
+<strong>Esc</strong> to close. The mouse wheel scrolls.</p>
 <ul>
-<li><strong>Air is the first entry</strong> (a hollow slashed square). Painting, filling, or
+<li><strong>Air is the first entry</strong> (a dashed square). Painting, filling, or
   building with <strong>Air erases</strong> — a brush-shaped delete, a fill-as-clear, a
   geometry-as-carve.</li>
 <li><strong>Middle-click</strong> any block in the world to <strong>eyedrop</strong> it as the material,
   exact block states included.</li>
-<li>Blocks with <strong>states</strong> (stairs facing, log axis…) show cyclable property rows
-  under the material.</li>
+<li>Blocks with <strong>states</strong> (which way stairs face, a log's axis…) show a list for
+  each one under the material.</li>
 </ul>
-<h2 id="recent-materials">Recent materials</h2>
-<p>The <strong>RECENT</strong> tab lists your last <strong>10</strong> materials — picked, eyedropped, or
-swapped — newest first, with the active one marked. Click any to use it again.</p>
-<h2 id="named-palettes">Named palettes</h2>
-<p>Under the <strong>MATERIAL</strong> tab, the <strong>PALETTES</strong> section saves <strong>named material
-sets</strong> — "sandstone set", "nether reds", etc.</p>
+<h2 id="materials-palettes-presets--recent-materials">Recent materials</h2>
+<p>The row under the material holds your last ones — picked, eyedropped, or swapped —
+newest first, with the active one outlined. Click any to use it again.</p>
+<h2 id="materials-palettes-presets--named-palettes">Named palettes</h2>
+<p>The <strong>Palettes</strong> card saves <strong>named material sets</strong> — "sandstone set", "nether
+reds", etc.</p>
 <ul>
-<li><strong>+ Save current as palette…</strong> names and stores the current <strong>Paint</strong> palette,
-  or (if that's empty) your recent materials — whichever you've been curating.</li>
-<li>Each saved palette is a row; click it to <strong>expand its swatches</strong>. Click a
-  swatch to make it the active material.</li>
-<li><strong>&gt;P</strong> loads the whole palette into the <strong>Paint tool</strong> (swap your entire noise
-  mix in one click). <strong>x</strong> deletes it.</li>
-<li>Palettes persist across restarts (ordered, capped at 24).</li>
+<li><strong>Save palette</strong> stores the blocks of your <strong>Paint</strong> mix, or (if that's empty)
+  your recent materials, under a name.</li>
+<li>Click a palette to <strong>see its blocks</strong>; click a block to use it.</li>
+<li>The <strong>brush</strong> loads the whole palette into the <strong>Paint tool</strong> (swap your entire
+  noise mix in one click). <strong>✕</strong> deletes it.</li>
+<li>Palettes persist across restarts. There is room for 48.</li>
+<li>On a server with the plugin, open a palette and press <strong>Share with the team</strong>. What
+  others share is listed under <strong>From the team</strong>; <strong>＋</strong> adds it to your own.</li>
 </ul>
-<h2 id="per-tool-presets">Per-tool presets</h2>
-<p><strong>Sculpt</strong>, <strong>Paint</strong>, and <strong>Biome</strong> each have <strong>three preset slots</strong> on the
-Tool Options title bar:</p>
+<h2 id="materials-palettes-presets--per-tool-presets">Per-tool presets</h2>
+<p><strong>Sculpt</strong>, <strong>Paint</strong>, and <strong>Biome</strong> each have <strong>three preset slots</strong> at the top
+of their settings:</p>
 <ul>
 <li>Click an <strong>empty</strong> slot to save the current setup.</li>
 <li>Click a <strong>filled</strong> slot to load it.</li>
-<li>Click <strong>+</strong> first to arm an <strong>overwrite</strong> of a filled slot.</li>
+<li>Click the <strong>disk</strong>, then a number, to <strong>save over</strong> a filled slot.</li>
 </ul>
 <p>A preset captures that tool's knobs (radius, strength, shape, falloff, mode,
 palette, etc.).</p>
-<h2 id="persistence">Persistence</h2>
+<h2 id="materials-palettes-presets--persistence">Persistence</h2>
 <p>Everything above — every tool's knobs, the paint/biome palettes, the active
 material and recents, your <strong>named palettes</strong>, and all presets — is written to
 <strong><code>config/compbuildtools-settings.json</code></strong> when the editor closes and restored
 next launch. A missing or corrupt file just means defaults; it never blocks
-startup.</p></div></section><section id="top-bar-settings"><div class="page"><h1 id="top-bar-settings">Top Bar &amp; Settings</h1>
-<p>The top bar has four menus, plus the tool rail and status bar.</p>
-<h2 id="file">File</h2>
-<ul>
-<li><strong>Import schematic…</strong> — the thumbnail browser (<a href="#schematics">Schematics</a>).</li>
-<li><strong>Save clipboard as .schem…</strong> — export the clipboard.</li>
-<li><strong>Open schematics folder</strong> — open <code>&lt;game&gt;/schematics</code> in your OS file browser.</li>
-</ul>
-<h2 id="edit">Edit</h2>
-<p>The full edit set, grouped with its shortcuts:</p>
-<ul>
-<li><strong>Undo</strong> / <strong>Redo</strong></li>
-<li><strong>Cut</strong> / <strong>Copy</strong> / <strong>Paste</strong></li>
-<li><strong>Fill selection</strong> / <strong>Delete to air</strong> / <strong>Replace with held</strong></li>
-<li><strong>Clear selection</strong> / <strong>Drop clipboard</strong></li>
-</ul>
-<h2 id="settings">Settings</h2>
-<p>Editor-wide view preferences:</p>
-<ul>
-<li><strong>Look speed</strong> — mouse sensitivity while flying.</li>
-<li><strong>UI scale</strong> — panel density / crispness (1–4).</li>
-<li><strong>Gizmos</strong> — Shown/Hidden. Hides the in-world selection/brush overlays for a
-  clean screenshot. <em>Stroking still applies edits while hidden.</em></li>
-<li><strong>Ghost preview</strong> — Shown/Hidden. Hides the clipboard/path build previews.</li>
-<li><strong>Restore view defaults</strong> — reset the above.</li>
-<li><strong>Font</strong> — whether the bundled <strong>Manrope</strong> font bound, or the vanilla
-  fallback (a diagnostic row).</li>
-<li><strong>Server</strong> — the multiplayer link status: <code>linked — plugin vX</code>,
-  <code>refused — …</code>, <code>no reply …</code>, or <code>n/a (singleplayer)</code>. See
-  <a href="#multiplayer-paper">Multiplayer (Paper)</a>.</li>
-</ul>
-<blockquote>
-<p>Closing the editor hides <strong>all</strong> in-world editor visuals (selection, clipboard
-ghost, path/geometry/slope/gradient previews). Nothing is deleted — reopening
-restores them.</p>
-</blockquote>
-<h2 id="help">Help</h2>
-<ul>
-<li><strong>Controls…</strong> — a modal cheat-sheet of every key and click (Esc/click closes).</li>
-<li><strong>Tool guide: the ? button</strong> — points you at the per-tool <strong>?</strong> descriptions.</li>
-<li><strong>About</strong> — name, version, and the beta notice.</li>
-</ul>
-<h2 id="tool-options-the-tool-rail">Tool Options &amp; the tool rail</h2>
-<p>The right <strong>Tool Options</strong> panel shows the active tool's settings (draggable
-sliders, steppers, cycle chips), a <strong>?</strong> description, and — for Sculpt/Paint/
-Biome — three <strong>preset slots</strong> (<a href="Materials, Palettes &amp; Presets">Materials, Palettes &amp; Presets</a>).</p>
-<p>The <strong>rail</strong> is a floating grid that wraps into more columns so every tool is
-visible at any resolution. <strong>Drag the white logo</strong> to move it; <strong>drag its right
-edge</strong> to enlarge the icons. Hover any icon for its name.</p>
-<p>The <strong>right inspector</strong> is resizable — <strong>drag its left edge</strong> to widen or narrow
-it, so a cut-off label or value (e.g. in PROPS) gets room.</p></div></section><section id="schematics"><div class="page"><h1 id="schematics">Schematics</h1>
+startup.</p></div></section>
+<section id="schematics"><div class="page"><h1 id="schematics--schematics">Schematics</h1>
 <p>The <strong>File</strong> menu (top bar) imports and exports builds through the
 <code>&lt;game&gt;/schematics</code> folder.</p>
-<h2 id="import">Import</h2>
+<h2 id="schematics--import">Import</h2>
 <p><strong>File → Import schematic…</strong> opens a <strong>thumbnail browser</strong>:</p>
 <ul>
 <li>Every <code>.schem</code> / <code>.schematic</code> shows as a small <strong>3-D preview</strong> — real block
@@ -693,7 +1044,7 @@ it, so a cut-off label or value (e.g. in PROPS) gets room.</p></div></section><s
 <li><strong>Import</strong> loads it onto the clipboard, named after the file, ready to place
   like any copy.</li>
 </ul>
-<h3 id="organising-in-editor">Organising in-editor</h3>
+<h3 id="schematics--organising-in-editor">Organising in-editor</h3>
 <ul>
 <li><strong>Create folders without leaving the game:</strong> the <strong>+ Folder</strong> toolbar button
   makes and names a folder in the current directory (up to 5 levels deep);
@@ -708,30 +1059,214 @@ it, so a cut-off label or value (e.g. in PROPS) gets room.</p></div></section><s
 </ul>
 <p>Icons and favorites are saved in <code>schematics/.compbuild-index.json</code>, so they
 persist between sessions and travel with the folder.</p>
-<h2 id="export">Export</h2>
+<h3 id="schematics--shared-with-the-team">Shared with the team</h3>
+<p>On a server with the plugin (5.0 or newer), the <strong>Team</strong> button shows what everyone
+has shared there, with pictures. Pick one and press <strong>Import</strong>. To share your own,
+pick a file and press <strong>Share with the team</strong>, or switch that on when you save a
+clipboard.</p>
+<p>Only who shared a file can replace or remove it, and players with
+<code>compbuild.library.manage</code>. Removing asks you to click twice. See
+<a href="#multiplayer-paper--building-together">Multiplayer</a>.</p>
+<h2 id="schematics--export">Export</h2>
 <p><strong>File → Save clipboard as .schem…</strong> asks for a <strong>name</strong> and writes a <strong>Sponge
-v2 <code>.schem</code></strong> (the widely-supported schematic format). The clipboard card shows the
-name, and its thumbnail matches what you'd paste — including the Transform
-tool's pending rotation/scale.</p>
-<h2 id="formats-fidelity">Formats &amp; fidelity</h2>
+v2 <code>.schem</code></strong> (the widely-supported schematic format). Names can be in any
+language. The dialog shows the exact file it will write, and if that name is
+already taken it says <strong>Replaces …</strong> and the button turns into <strong>Replace</strong> — no
+silent overwrites. Files are written to a temporary file first and swapped in,
+so a crash mid-save never leaves a broken schematic behind. The clipboard card
+shows the name, and its thumbnail matches what you'd paste — including the
+Transform tool's pending rotation/scale.</p>
+<h2 id="schematics--formats-fidelity">Formats &amp; fidelity</h2>
 <ul>
 <li><strong><code>.schem</code></strong> — Sponge v1–3 read, v2 write. The primary format.</li>
 <li><strong><code>.schematic</code></strong> — legacy format import, best-effort: common building blocks
   map to their modern names; anything unmappable is <strong>skipped and reported</strong>.</li>
-<li><strong>Block entities</strong> (chest contents, sign text) are <strong>not</strong> preserved on
-  multiplayer paste — see <a href="#multiplayer-paper">Multiplayer (Paper)</a> limitations.</li>
+<li><strong>Blocks and their states</strong> (facing, waterlogging, stair shape…) are kept.
+  <strong>Entities</strong> and <strong>what is in blocks</strong> — chest contents, sign text, banner
+  patterns, spawner settings — are <strong>not</strong> saved in the file: those blocks arrive
+  empty. Copying and pasting in the world does take them along.</li>
 </ul>
-<h2 id="open-the-folder">Open the folder</h2>
+<h2 id="schematics--open-the-folder">Open the folder</h2>
 <p><strong>File → Open schematics folder</strong> opens <code>&lt;game&gt;/schematics</code> in your OS file
 browser (or prints the path to chat if it can't), handy for adding files or
-folders from outside the game.</p></div></section><section id="multiplayer-paper"><div class="page"><h1 id="multiplayer-paper">Multiplayer (Paper)</h1>
+folders from outside the game.</p></div></section>
+<section id="top-bar-settings"><div class="page"><h1 id="top-bar-settings--top-bar-settings">Top Bar &amp; Settings</h1>
+<p>The top bar has five menus, plus the tool rail and status bar. The <strong>Quick Tools</strong>
+button at its right end closes the editor and opens <a href="#quick-tools">Quick Tools</a>.</p>
+<h2 id="top-bar-settings--file">File</h2>
+<ul>
+<li><strong>Import schematic…</strong> — the thumbnail browser (<a href="#schematics">Schematics</a>).</li>
+<li><strong>Save clipboard…</strong> — export the clipboard as <code>.schem</code>.</li>
+<li><strong>Open schematics folder</strong> — open <code>&lt;game&gt;/schematics</code> in your OS file browser.</li>
+</ul>
+<h2 id="top-bar-settings--edit">Edit</h2>
+<p>The full edit set, grouped with its shortcuts:</p>
+<ul>
+<li><strong>Undo</strong> / <strong>Redo</strong></li>
+<li><strong>Cut</strong> / <strong>Copy</strong> / <strong>Paste</strong></li>
+<li><strong>Fill</strong> / <strong>Replace</strong> / <strong>Delete</strong> — each shows the key you have bound to it
+  (nothing when unbound). <strong>Delete</strong> always deletes the selection while the
+  editor is open.</li>
+<li><strong>Clear selection</strong> / <strong>Drop clipboard</strong></li>
+</ul>
+<h2 id="top-bar-settings--views">Views</h2>
+<ul>
+<li><strong>Save this view…</strong> — remembers where you are and which way you look. Click its name
+  to jump back. Every world and server has its own list.</li>
+<li><strong>Go to a builder</strong> — on a server with the plugin, everyone who is building in this
+  world. Click a name to go there.</li>
+</ul>
+<h2 id="top-bar-settings--settings">Settings</h2>
+<p>Editor-wide view preferences:</p>
+<ul>
+<li><strong>Look speed</strong> — mouse sensitivity while flying.</li>
+<li><strong>Flying speed</strong> — the same speed the mouse wheel sets while you fly.</li>
+<li><strong>UI scale</strong> — panel density / crispness (1–4).</li>
+<li><strong>Gizmos</strong> — on or off. Off hides the in-world selection/brush overlays for a
+  clean screenshot. <em>Stroking still applies edits while hidden.</em></li>
+<li><strong>Ghost preview</strong> — on or off. Off hides the clipboard/path build previews.</li>
+<li><strong>Chat</strong> — on or off. New chat messages show at the bottom left. Your chat key
+  still opens chat when this is off.</li>
+<li><strong>Show other builders</strong> — the boxes others are working on, with their names.</li>
+<li><strong>Share what I do</strong> — lets the others see yours. Both show only on a server with the
+  plugin.</li>
+<li><strong>Language</strong> — the editor's interface language. <strong>Auto</strong> follows
+  Minecraft's own language setting; the other choices pin one. Saved as soon
+  as you change it. See <a href="#languages">Languages</a>.</li>
+<li><strong>Restore view defaults</strong> — reset the above.</li>
+</ul>
+<p>On a multiplayer server the right end of the bar shows the link status:
+<code>linked — plugin vX</code>, <code>refused — …</code> or <code>no reply …</code>. See <a href="#multiplayer-paper">Multiplayer (Paper)</a>.</p>
+<blockquote>
+<p>Closing the editor hides <strong>all</strong> in-world editor visuals (selection, clipboard
+ghost, path/geometry/slope/gradient previews). Nothing is deleted — reopening
+restores them.</p>
+</blockquote>
+<h2 id="top-bar-settings--help">Help</h2>
+<ul>
+<li><strong>Controls</strong> — every key and click on one sheet (Esc or a click outside closes).</li>
+<li><strong>What does this tool do?</strong> — explains the active tool in the right panel.</li>
+<li>Name, version, and the beta notice.</li>
+</ul>
+<h2 id="top-bar-settings--the-right-panel-the-tool-rail">The right panel &amp; the tool rail</h2>
+<p>The <strong>right panel</strong> shows the block you place, the active tool's settings, what
+you can do with the selection, symmetry, your last copies, your palettes and your
+last edits. Click an edit under <strong>History</strong> to go back to it, or forward again. The tool's main
+button (<strong>Build path</strong>, <strong>Apply gradient</strong>, <strong>Confirm selection</strong>) stays pinned at
+the bottom. The <strong>?</strong> next to the tool's name explains it, and Sculpt, Paint and
+Biome have three <strong>preset slots</strong> (<a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a>). Click a
+card's title to fold it away. The <strong>Inspect</strong> tab shows what's under the cursor,
+in the selection and in the clipboard.</p>
+<p>The <strong>rail</strong> keeps every tool visible at any resolution. <strong>Drag its title</strong> to
+move it; <strong>drag its right edge</strong> for icons only, icons with names, or large icons.</p>
+<p><strong>Drag the left edge of the right panel</strong> to make it wider or narrower.</p>
+<p>The <strong>status bar</strong> says what the mouse wheel and main keys do with the active
+tool, and reports what just happened. <strong>Look around</strong> hands the mouse back to the
+camera, as Alt does.</p></div></section>
+<section id="languages"><div class="page"><h1 id="languages--languages">Languages</h1>
+<p>Compbuild Studio Tools ships translations for its editor interface. English is
+the source language; everything else is a pack that sits on top of it.</p>
+<h2 id="languages--choosing-a-language">Choosing a language</h2>
+<p><strong>Settings → Language</strong> in the top bar.</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auto</strong> <em>(default)</em></td>
+<td>Follows Minecraft's own language setting. Change your game language and the editor follows.</td>
+</tr>
+<tr>
+<td>A named language</td>
+<td>Pins that language regardless of your game setting.</td>
+</tr>
+</tbody>
+</table>
+<p>The choice is written to <code>config/compbuildtools-settings.json</code> the moment you
+change it, so it survives a crash as well as a normal quit.</p>
+<h2 id="languages--what-ships-today">What ships today</h2>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>English</td>
+<td><code>en_us</code></td>
+</tr>
+<tr>
+<td>简体中文 (Simplified Chinese)</td>
+<td><code>zh_cn</code></td>
+</tr>
+<tr>
+<td>Русский (Russian)</td>
+<td><code>ru_ru</code></td>
+</tr>
+<tr>
+<td>Español (Spanish)</td>
+<td><code>es_es</code></td>
+</tr>
+<tr>
+<td>Português do Brasil</td>
+<td><code>pt_br</code></td>
+</tr>
+<tr>
+<td>Deutsch (German)</td>
+<td><code>de_de</code></td>
+</tr>
+<tr>
+<td>Français (French)</td>
+<td><code>fr_fr</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each pack covers the tool rail, panel headings, buttons, tool settings and their
+hover explanations, the live-edit HUD and the status bar. Keybind names are translated in
+Minecraft's own Controls screen as well.</p>
+<p>Anything a pack does not cover simply renders in English, so a partial
+translation is still perfectly usable — there are no missing-key placeholders.</p>
+<h2 id="languages--fonts">Fonts</h2>
+<p>The editor uses Minecraft's own font, which covers every language here.</p>
+<h2 id="languages--adding-or-fixing-a-language">Adding or fixing a language</h2>
+<p>Translations are flat JSON files under
+<code>assets/compbuildtools/ui_lang/&lt;code&gt;.json</code>, mapping the <strong>English string</strong> to
+its translation:</p>
+<pre><code class="language-json">{
+  &quot;Scatter&quot;: &quot;Dispersión&quot;,
+  &quot;Clipboard is empty.&quot;: &quot;El portapapeles está vacío.&quot;,
+  &quot;{0} blocks. Ctrl+Z to undo.&quot;: &quot;{0} bloques. Ctrl+Z deshace.&quot;
+}
+</code></pre>
+<p>There are no separate translation keys to keep in sync — the English text <em>is</em>
+the key. A few conveniences make the files short:</p>
+<ul>
+<li><strong>Numbers are placeholders.</strong> <code>{0}</code>, <code>{1}</code>, … stand in for counts and
+  coordinates in the order they appear, so one entry serves every value. You
+  may reorder them in the translation.</li>
+<li><strong>Padding and trailing colons are handled.</strong> An entry for <code>Height</code> also
+  covers <code>Height:</code> and any layout spacing around it.</li>
+<li><strong><code>Label: value</code> pairs translate in halves.</strong> <code>Fill: 240 blocks. Ctrl+Z to
+  undo.</code> is served by the <code>Fill</code> entry plus the shared
+  <code>{0} blocks. Ctrl+Z to undo.</code> entry.</li>
+</ul>
+<p>To add a language, copy an existing pack, translate the values, name it after
+the Minecraft language code, and add that code to the picker list. To fix a
+phrase in an existing language, edit its value — nothing else needs changing.</p></div></section>
+<section id="multiplayer-paper"><div class="page"><h1 id="multiplayer-paper--multiplayer-paper">Multiplayer (Paper)</h1>
 <p>Compbuild Studio Tools edits multiplayer worlds through a <strong>server companion
 plugin</strong> for Paper/Spigot. The client mod computes each edit from what you can
 see; the plugin <strong>validates</strong> it (permission + size), <strong>applies</strong> it with full
 server authority in per-tick batches, and keeps your <strong>undo/redo history on the
 server</strong>. Everyone nearby sees the result immediately — other players don't need
 anything installed.</p>
-<h2 id="setup">Setup</h2>
+<h2 id="multiplayer-paper--setup">Setup</h2>
 <ol>
 <li>Get both jars (built together; see <a href="#installation">Installation</a>):
    - <code>compbuild-studio-tools-&lt;version&gt;.jar</code> — the <strong>client mod</strong> (players).
@@ -747,7 +1282,7 @@ anything installed.</p>
 <p>Without the plugin (or the permission), world-editing tools decline with a
 message saying why. <strong>Copy and schematic export still work anywhere</strong> — they
 only read your view of the world.</p>
-<h2 id="how-it-works">How it works</h2>
+<h2 id="multiplayer-paper--how-it-works">How it works</h2>
 <ul>
 <li>On join the client greets the plugin on the <code>compbuild:edit1</code> channel; the
   plugin replies with your permission and the server's edit-size limit.</li>
@@ -757,10 +1292,10 @@ only read your view of the world.</p>
   exact.</li>
 <li>Large edits apply spread across ticks (<code>blocks-per-tick</code>) so the server never
   stalls; you get a progress overlay and an honest changed-block count.</li>
-<li><strong>Ctrl+Z / Ctrl+Y</strong> send undo/redo requests; the server replays <em>your</em>
+<li><strong>Ctrl+Z / Ctrl+Y</strong> and clicks in the history list send undo/redo requests; the server replays <em>your</em>
   per-player history.</li>
 </ul>
-<h2 id="region-protection-worldguard">Region protection (WorldGuard)</h2>
+<h2 id="multiplayer-paper--region-protection-worldguard">Region protection (WorldGuard)</h2>
 <p>With <strong>WorldGuard</strong> installed and <code>respect-regions</code> on (default), edits honour
 region build permissions: a player who can't build in a region (and lacks
 WorldGuard bypass — ops and <code>worldguard.region.bypass.*</code> do) has the protected
@@ -773,7 +1308,7 @@ This makes the plugin safe to grant on servers that use regions.</p>
 <li>Undo/redo of your own edits is <strong>not</strong> re-gated, so a later region change
   can't strand your undo.</li>
 </ul>
-<h2 id="configuration-pluginscompbuildstudiotoolsconfigyml">Configuration (<code>plugins/CompbuildStudioTools/config.yml</code>)</h2>
+<h2 id="multiplayer-paper--configuration-pluginscompbuildstudiotoolsconfigyml">Configuration (<code>plugins/CompbuildStudioTools/config.yml</code>)</h2>
 <table>
 <thead>
 <tr>
@@ -795,7 +1330,7 @@ This makes the plugin safe to grant on servers that use regions.</p>
 </tr>
 <tr>
 <td><code>history-max-entries</code></td>
-<td>24</td>
+<td>100</td>
 <td>Per-player undo depth.</td>
 </tr>
 <tr>
@@ -813,9 +1348,173 @@ This makes the plugin safe to grant on servers that use regions.</p>
 <td>true</td>
 <td>Honour WorldGuard region build permissions.</td>
 </tr>
+<tr>
+<td><code>camera-through-blocks</code></td>
+<td>true</td>
+<td>Let the editor's camera fly through blocks and at full speed, for players in Creative with <code>compbuild.edit</code> while their editor is open. Off: it slides along walls. Other plugins still see and can refuse every move.</td>
+</tr>
 </tbody>
 </table>
-<h2 id="troubleshooting-the-handshake">Troubleshooting the handshake</h2>
+<h3 id="multiplayer-paper--what-copying-takes-along">What copying takes along</h3>
+<table>
+<thead>
+<tr>
+<th>Key under <code>copying</code></th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>block-contents</code></td>
+<td>true</td>
+<td>Chest contents, sign text, banners and so on. This also copies items.</td>
+</tr>
+<tr>
+<td><code>max-entities</code></td>
+<td>500</td>
+<td>The most entities in one copy (up to 10000). 0 turns copying entities off.</td>
+</tr>
+</tbody>
+</table>
+<p>WorldGuard is asked where a copy is made and again where it is pasted. Command
+blocks, structure blocks and jigsaws arrive empty for players who may not use
+command blocks.</p>
+<h3 id="multiplayer-paper--building-together">Building together</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>edit-displays</code></td>
+<td>true</td>
+<td>Moving, turning, resizing, making and deleting block and item displays, with <code>compbuild.edit</code>.</td>
+</tr>
+<tr>
+<td><code>show-builders</code></td>
+<td>true</td>
+<td>Shows builders the boxes that others are selecting or pasting, with their names.</td>
+</tr>
+<tr>
+<td><code>shared-library.enabled</code></td>
+<td>true</td>
+<td>Schematics and palettes that everyone shares.</td>
+</tr>
+<tr>
+<td><code>shared-library.max-file-kb</code></td>
+<td>2048</td>
+<td>The largest file (1 to 32768).</td>
+</tr>
+<tr>
+<td><code>shared-library.max-total-mb</code></td>
+<td>256</td>
+<td>How much all of them may take together.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Other builders.</strong> Only players with <code>compbuild.edit</code> see and are seen, only in the same
+world, and only while their editor is open or Live Edit is on. Players that another
+plugin hides stay hidden. Anyone can switch it off for themselves under Settings.
+Clicking a name in the <strong>Views</strong> menu takes you there.</p>
+<p><strong>The library</strong> is in <code>plugins/CompbuildStudioTools/library/</code>: <code>schematics/</code> holds
+<code>.schem</code> files, <code>palettes/</code> text files with one block on each line. You can put files
+there by hand; they show up the next time someone opens the library. <code>index.txt</code> says
+who shared what.</p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compbuild.library.read</code></td>
+<td>Seeing and using them. Part of <code>compbuild.edit</code>.</td>
+</tr>
+<tr>
+<td><code>compbuild.library.write</code></td>
+<td>Sharing, and replacing or removing one's own. Part of <code>compbuild.edit</code>.</td>
+</tr>
+<tr>
+<td><code>compbuild.library.manage</code></td>
+<td>Replacing or removing anyone's. Operators have it.</td>
+</tr>
+</tbody>
+</table>
+<p>To let someone use the library without adding to it, set
+<code>compbuild.library.write</code> to <code>false</code> for them.</p>
+<p><strong>Displays</strong> are checked like blocks: the server looks at distance, the world's edge and
+WorldGuard, both where a display is and where it goes.</p>
+<h3 id="multiplayer-paper--quick-tools">Quick Tools</h3>
+<p>Permission: <strong><code>compbuild.quick</code></strong> (part of <code>compbuild.edit</code>, default <strong>op</strong>). Give
+only this node to builders who should have the small helpers but not the editor.</p>
+<table>
+<thead>
+<tr>
+<th>Key under <code>quick-tools</code></th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>true</td>
+<td>Quick Tools on this server at all.</td>
+</tr>
+<tr>
+<td><code>require-creative</code></td>
+<td>true</td>
+<td>Only in Creative mode. Off means free blocks in any mode.</td>
+</tr>
+<tr>
+<td><code>max-reach</code></td>
+<td>32</td>
+<td>Farthest that Extended Reach and Air Place go (5–64).</td>
+</tr>
+<tr>
+<td><code>max-mirror-distance</code></td>
+<td>128</td>
+<td>Farthest a mirrored block may be from the player.</td>
+</tr>
+<tr>
+<td><code>max-flight-speed</code></td>
+<td>8</td>
+<td>Highest flying speed, in times the normal one (1–10).</td>
+</tr>
+<tr>
+<td><code>blocks-per-second</code></td>
+<td>600</td>
+<td>How many blocks one player may change each second.</td>
+</tr>
+<tr>
+<td><code>max-frozen-blocks</code></td>
+<td>100000</td>
+<td>How many blocks per world may be frozen.</td>
+</tr>
+<tr>
+<td><code>notify-other-plugins</code></td>
+<td>true</td>
+<td>Fires the normal place and break events, so protection and logging plugins see every block and can refuse it.</td>
+</tr>
+<tr>
+<td><code>disabled-tools</code></td>
+<td><code>[]</code></td>
+<td>Tools nobody may use, for example <code>[free-place, reach]</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The server decides about every single block: permission, game mode, distance,
+speed, world border, loaded chunks, WorldGuard and other plugins. Refused blocks
+are put right on the player's screen at once. Frozen blocks are kept in
+<code>plugins/CompbuildStudioTools/frozen/</code> and survive restarts.</p>
+<h2 id="multiplayer-paper--troubleshooting-the-handshake">Troubleshooting the handshake</h2>
 <p>If tools say the plugin isn't detected even though it's installed, walk the
 chain — each side leaves a breadcrumb:</p>
 <ol>
@@ -837,24 +1536,31 @@ chain — each side leaves a breadcrumb:</p>
    common cause. The decline message and the Settings "Server:" row both change
    wording between versions.</li>
 </ol>
-<h2 id="honest-limitations">Honest limitations</h2>
+<h2 id="multiplayer-paper--honest-limitations">Honest limitations</h2>
 <ul>
-<li><strong>Block entities carry no NBT</strong> — a pasted chest/sign arrives empty.</li>
+<li><strong>Contents and entities stay on the server</strong> — a copy made on another server, or
+  a <code>.schem</code> file, brings only blocks.</li>
 <li><strong>The Biome tool</strong> uses vanilla <code>/fillbiome</code>, so it needs vanilla command
   permission (op) independent of the plugin.</li>
-<li><strong>History is per-session</strong> — leaving the server clears your server-side undo.</li>
-<li>Edits target loaded chunks (what you can see).</li>
+<li><strong>History is per-session</strong> — leaving the server clears your server-side undo.
+  Each entry remembers its world, so undo replays where the edit happened.</li>
+<li><strong>Loaded chunks only</strong> — blocks in unloaded chunks or outside the world
+  border are skipped and counted in the result (move closer and retry).</li>
+<li><strong>Exact placement</strong> — on a server, fences/walls/panes at the edge of an
+  edit re-connect to the surrounding blocks the next time a neighbour changes
+  (singleplayer re-connects them immediately).</li>
 <li><strong>Fabric multiplayer servers</strong> aren't covered by a companion yet — the
   protocol is platform-neutral, so a Fabric server module could follow.</li>
 </ul>
-<p>See also <strong><a href="#faq">FAQ</a></strong> for mod/plugin version compatibility.</p></div></section><section id="faq"><div class="page"><h1 id="faq">FAQ</h1>
-<h3 id="which-minecraft-version-does-it-need">Which Minecraft version does it need?</h3>
+<p>See also <strong><a href="#faq">FAQ</a></strong> for mod/plugin version compatibility.</p></div></section>
+<section id="faq"><div class="page"><h1 id="faq--faq">FAQ</h1>
+<h3 id="faq--which-minecraft-version-does-it-need">Which Minecraft version does it need?</h3>
 <p><strong>1.21.11 (Java Edition)</strong> on <strong>Fabric</strong>, with Fabric API and Java 21. Other
 versions aren't supported.</p>
-<h3 id="does-it-work-in-singleplayer">Does it work in singleplayer?</h3>
+<h3 id="faq--does-it-work-in-singleplayer">Does it work in singleplayer?</h3>
 <p>Yes, out of the box. Multiplayer needs the <strong>Paper plugin</strong> — see
 <a href="#multiplayer-paper">Multiplayer (Paper)</a>.</p>
-<h3 id="if-my-mod-is-newer-than-the-plugin-or-vice-versa-does-it-still-work">If my mod is newer than the plugin (or vice-versa), does it still work?</h3>
+<h3 id="faq--if-my-mod-is-newer-than-the-plugin-or-vice-versa-does-it-still-work">If my mod is newer than the plugin (or vice-versa), does it still work?</h3>
 <p>It depends on the <strong>protocol version</strong>, not the release version. Both jars are
 built from the same shared protocol code, which carries a <code>PROTOCOL_VERSION</code>
 (currently <strong>1</strong>).</p>
@@ -862,7 +1568,9 @@ built from the same shared protocol code, which carries a <code>PROTOCOL_VERSION
 <li><strong>Same protocol version → it just works</strong>, even if the display versions
   differ. Most updates (new tools, UI, fixes) don't change the wire format, so
   the protocol stays 1 and mixed nearby versions interoperate. You don't have to
-  update both in lockstep.</li>
+  update both in lockstep. New server features do need both sides: displays, seeing
+  other builders and the shared library work once the mod <strong>and</strong> the plugin are 5.0
+  or newer.</li>
 <li><strong>Different protocol version → cleanly refused, not broken.</strong> A newer mod
   against an older plugin gets an explicit handshake refusal in chat
   (<em>"Protocol mismatch (client v2, server v1) — update the mod or the
@@ -870,27 +1578,41 @@ built from the same shared protocol code, which carries a <code>PROTOCOL_VERSION
 </ul>
 <p>Check <strong>Settings → the "Server:" row</strong> to see the current link state. Update
 both when release notes mention a protocol bump.</p>
-<h3 id="do-other-players-need-the-mod-to-see-my-edits">Do other players need the mod to see my edits?</h3>
+<h3 id="faq--do-other-players-need-the-mod-to-see-my-edits">Do other players need the mod to see my edits?</h3>
 <p>No. The server applies edits with authority and vanilla broadcasts the changes,
 so everyone sees them. Only the <strong>editor</strong> needs the client mod (and the
 <code>compbuild.edit</code> permission).</p>
-<h3 id="is-it-safe-on-a-server-with-regionsclaims">Is it safe on a server with regions/claims?</h3>
+<h3 id="faq--can-others-see-what-im-building-before-i-place-it">Can others see what I'm building before I place it?</h3>
+<p>On a server with the plugin, others who may edit see a box around your selection or
+paste, with your name. Switch off <strong>Settings → Share what I do</strong> to hide it. Players
+without the mod never see it.</p>
+<h3 id="faq--is-it-safe-on-a-server-with-regionsclaims">Is it safe on a server with regions/claims?</h3>
 <p>With <strong>WorldGuard</strong> installed it respects region build permissions (blocks you
 can't build are skipped and counted). Without a protection plugin, the
 <code>compbuild.edit</code> permission is the only gate — grant it accordingly. See
 <a href="#multiplayer-paper">Multiplayer (Paper)</a>.</p>
-<h3 id="it-says-networking-failed-to-start-no-plugin-detected-what-now">It says "networking failed to start" / "no plugin detected". What now?</h3>
+<h3 id="faq--it-says-networking-failed-to-start-no-plugin-detected-what-now">It says "networking failed to start" / "no plugin detected". What now?</h3>
 <p>Almost always a <strong>stale client jar</strong> or a plugin that didn't load. Follow the
 <strong>Troubleshooting the handshake</strong> steps in <a href="#multiplayer-paper">Multiplayer (Paper)</a> — the
 in-game messages name the exact failing step.</p>
-<h3 id="can-i-edit-with-air">Can I edit with Air?</h3>
+<h3 id="faq--a-quick-tool-is-on-but-nothing-happens-why">A Quick Tool is on, but nothing happens. Why?</h3>
+<p>Hold the pointer over the tool in the panel (<strong>R</strong>), it says so there. The usual
+reasons:</p>
+<ul>
+<li>You aren't in Creative mode. The tools rest until you are.</li>
+<li>The server has no Compbuild plugin, an older one, or you lack the permission
+  <code>compbuild.quick</code>. See <a href="#quick-tools">Quick Tools</a>.</li>
+<li>Its icon beside the hotbar is dimmed: it waits for another tool, such as
+  <em>Swap</em>.</li>
+</ul>
+<h3 id="faq--can-i-edit-with-air">Can I edit with Air?</h3>
 <p>Yes — <strong>Air</strong> is the first entry in the material picker. Painting, filling, or
-building with Air <strong>erases</strong>. See <a href="Materials, Palettes &amp; Presets">Materials, Palettes &amp; Presets</a>.</p>
-<h3 id="are-my-settings-saved">Are my settings saved?</h3>
+building with Air <strong>erases</strong>. See <a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a>.</p>
+<h3 id="faq--are-my-settings-saved">Are my settings saved?</h3>
 <p>Yes. Every tool's knobs, palettes, the material and recents, named palettes, and
 presets are saved to <code>config/compbuildtools-settings.json</code> and restored next
-launch.</p>
-<h3 id="is-studio-tools-free">Is Studio Tools free?</h3>
+launch. Saved views and pinned copies are kept in files next to it.</p>
+<h3 id="faq--is-studio-tools-free">Is Studio Tools free?</h3>
 <p>Yes.</p>
 <p>Studio Tools is free to use for personal and commercial Minecraft projects,
 including public servers, commissions, content creation, and professional
@@ -898,11 +1620,11 @@ builds.</p>
 <p>There are no commercial licensing fees required to use Studio Tools.</p>
 <p>See the repository's LICENSE file for details about permitted use and
 redistribution.</p>
-<h3 id="how-do-i-report-a-bug">How do I report a bug?</h3>
+<h3 id="faq--how-do-i-report-a-bug">How do I report a bug?</h3>
 <p>Open an issue on the <a href="https://github.com/c0mputerrr/compbuildtools">repository</a>.
 Include your Minecraft/mod versions, whether it's singleplayer or a Paper
-server, and any relevant chat/console lines (the Settings "Server:" row and
-"Font:" row are useful for those areas).</p></div></section>
+server, and any relevant chat/console lines (on a server, the "Server:" text at
+the right end of the top bar helps too).</p></div></section>
 </main>
 </div>
 <script>
