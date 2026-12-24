@@ -8,6 +8,8 @@ behind the panels — it's a viewport, not a menu. Press **Esc** or **Home**
 again to close it (and the in-world selection/clipboard visuals vanish while
 it's closed — they come back when you reopen).
 
+![The open editor with a cottage selected](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/handles.webp)
+
 ## Look vs. cursor
 
 While the editor is open you're either **flying/looking** or using the
@@ -37,6 +39,8 @@ your pointer. Terrain/paint tools show a **brush ring** there too.
 2. Look where you want it and press **V** — or plant the ghost with a click to
    position it with gizmos, then place.
 
+![A copied camp set down on the grass, with arrows to move it and a check mark to place it](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/paste-planted.webp)
+
 **Undo anything**
 
 - **Ctrl+Z** undoes; **Ctrl+Y** redoes. Every edit is reversible.
@@ -46,6 +50,8 @@ your pointer. Terrain/paint tools show a **brush ring** there too.
 Click the block at the top of the right panel to open the **picker** — type to
 search, click a block. **Air is the first entry** (it erases). Your recent
 materials sit in a row below it, and you can save **named palettes** — see **[[Materials, Palettes & Presets]]**.
+
+![The block picker: a search box above a grid of blocks](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/picker.webp)
 
 ## Try a tool
 

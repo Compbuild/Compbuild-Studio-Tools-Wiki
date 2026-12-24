@@ -15,6 +15,8 @@ The **File** menu (top bar) imports and exports builds through the
 - **Import** loads it onto the clipboard, named after the file, ready to place
   like any copy.
 
+![The thumbnail browser with a few saved builds](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/import.webp)
+
 ### Organising in-editor
 
 - **Create folders without leaving the game:** the **+ Folder** toolbar button
@@ -52,6 +54,8 @@ silent overwrites. Files are written to a temporary file first and swapped in,
 so a crash mid-save never leaves a broken schematic behind. The clipboard card
 shows the name, and its thumbnail matches what you'd paste — including the
 Transform tool's pending rotation/scale.
+
+![Naming a schematic before it is saved](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/save-schematic.webp)
 
 ## Formats & fidelity
 

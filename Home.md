@@ -13,6 +13,8 @@ Paper server with the companion plugin.
 [saved views](Top-Bar-&-Settings#views), a history you can click, and
 [building together](Multiplayer-(Paper)#building-together) on servers.
 
+![The editor above a village: tools on the left, a selected cottage in the world, settings on the right](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/editor.webp)
+
 ---
 
 ## What it does
@@ -31,8 +33,9 @@ Paper server with the companion plugin.
   weighted palette, density, spacing, clump blobs, masks, and a live preview.
 - **Paths** — flat paths, walls, drapes, smooth curves, and clipboard **stamps**
   along clicked points, with a live textured preview.
-- **Geometry** — exact shapes (lines, circles, spheres, domes, cylinders…)
-  from a few points.
+- **Geometry** — surfaces and solids stretched between points you click.
+- **Shape** and **Text** — domes, spheres, cones, pyramids and more at any size, and
+  letters made of blocks.
 - **Transform** — rotate a clipboard to *any* angle, scale per axis, mirror,
   grid-snap, and place a textured ghost.
 - **Biomes** — paint biomes with the same noise patterns, undoably.

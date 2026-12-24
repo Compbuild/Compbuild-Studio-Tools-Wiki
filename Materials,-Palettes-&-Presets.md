@@ -17,6 +17,8 @@ picker. **Type to search**, click a block to choose it, or click outside, **✕*
 - Blocks with **states** (which way stairs face, a log's axis…) show a list for
   each one under the material.
 
+![Searching for stairs in the block picker](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/picker-search.webp)
+
 ## Recent materials
 
 The row under the material holds your last ones — picked, eyedropped, or swapped —
@@ -35,6 +37,8 @@ reds", etc.
 - Palettes persist across restarts. There is room for 48.
 - On a server with the plugin, open a palette and press **Share with the team**. What
   others share is listed under **From the team**; **＋** adds it to your own.
+
+![The Palettes card with three saved palettes](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/palettes.webp)
 
 ## Per-tool presets
 

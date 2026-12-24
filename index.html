@@ -54,6 +54,8 @@ kbd{background:var(--panel2);border:1px solid var(--border);border-bottom-width:
  :root{--bg:#f6f7f9;--panel:#fff;--panel2:#eef1f5;--border:#e0e4ea;--fg:#1b1f27;--dim:#5b6472;--code:#f2f4f7;--link:#b5710f;--accent:#c97b18}
  tr:nth-child(even) td{background:rgba(0,0,0,.02)}
 }
+main .shot{display:block;margin:1.1em 0}
+main .shot img{display:block;max-width:100%;height:auto;border:1px solid var(--border);border-radius:9px}
 </style>
 </head>
 <body>
@@ -77,6 +79,7 @@ Paper server with the companion plugin.</p>
 <a href="#tools--display">displays</a>, <a href="#tools--measure">measuring</a>,
 <a href="#top-bar-settings--views">saved views</a>, a history you can click, and
 <a href="#multiplayer-paper--building-together">building together</a> on servers.</p>
+<a class="shot" href="images/editor.webp"><img src="images/editor.webp" alt="The editor above a village: tools on the left, a selected cottage in the world, settings on the right" width="1600" height="900" loading="lazy"></a>
 <hr />
 <h2 id="home--what-it-does">What it does</h2>
 <ul>
@@ -94,8 +97,9 @@ Paper server with the companion plugin.</p>
   weighted palette, density, spacing, clump blobs, masks, and a live preview.</li>
 <li><strong>Paths</strong> — flat paths, walls, drapes, smooth curves, and clipboard <strong>stamps</strong>
   along clicked points, with a live textured preview.</li>
-<li><strong>Geometry</strong> — exact shapes (lines, circles, spheres, domes, cylinders…)
-  from a few points.</li>
+<li><strong>Geometry</strong> — surfaces and solids stretched between points you click.</li>
+<li><strong>Shape</strong> and <strong>Text</strong> — domes, spheres, cones, pyramids and more at any size, and
+  letters made of blocks.</li>
 <li><strong>Transform</strong> — rotate a clipboard to <em>any</em> angle, scale per axis, mirror,
   grid-snap, and place a textured ghost.</li>
 <li><strong>Biomes</strong> — paint biomes with the same noise patterns, undoably.</li>
@@ -220,6 +224,7 @@ panel with its settings on the right, and a status bar. The world stays visible
 behind the panels — it's a viewport, not a menu. Press <strong>Esc</strong> or <strong>Home</strong>
 again to close it (and the in-world selection/clipboard visuals vanish while
 it's closed — they come back when you reopen).</p>
+<a class="shot" href="images/handles.webp"><img src="images/handles.webp" alt="The open editor with a cottage selected" width="1600" height="900" loading="lazy"></a>
 <h2 id="getting-started--look-vs-cursor">Look vs. cursor</h2>
 <p>While the editor is open you're either <strong>flying/looking</strong> or using the
 <strong>cursor</strong>:</p>
@@ -246,6 +251,7 @@ your pointer. Terrain/paint tools show a <strong>brush ring</strong> there too.<
 <li>Look where you want it and press <strong>V</strong> — or plant the ghost with a click to
    position it with gizmos, then place.</li>
 </ol>
+<a class="shot" href="images/paste-planted.webp"><img src="images/paste-planted.webp" alt="A copied camp set down on the grass, with arrows to move it and a check mark to place it" width="1600" height="900" loading="lazy"></a>
 <p><strong>Undo anything</strong></p>
 <ul>
 <li><strong>Ctrl+Z</strong> undoes; <strong>Ctrl+Y</strong> redoes. Every edit is reversible.</li>
@@ -254,6 +260,7 @@ your pointer. Terrain/paint tools show a <strong>brush ring</strong> there too.<
 <p>Click the block at the top of the right panel to open the <strong>picker</strong> — type to
 search, click a block. <strong>Air is the first entry</strong> (it erases). Your recent
 materials sit in a row below it, and you can save <strong>named palettes</strong> — see <strong><a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a></strong>.</p>
+<a class="shot" href="images/picker.webp"><img src="images/picker.webp" alt="The block picker: a search box above a grid of blocks" width="840" height="650" loading="lazy"></a>
 <h2 id="getting-started--try-a-tool">Try a tool</h2>
 <p>Click a tool in the rail, then press the <strong>?</strong> next to its name on the right to
 read what it does. Good first tools:</p>
@@ -341,6 +348,39 @@ punctuation, accents and non-Latin scripts all work. <strong>Ctrl + V</strong> p
 <strong>Ctrl + Backspace</strong> deletes a word, <strong>Delete</strong> or <strong>Ctrl + A</strong> clears the
 box, <strong>Enter</strong> confirms and <strong>Esc</strong> cancels. The Text tool only accepts
 characters its block font can draw, so nothing you type silently disappears.</p>
+<h2 id="controls--live-edit">Live Edit</h2>
+<p>Edits a selection or a display while you walk around, without opening the editor.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tap <strong>Alt</strong></td>
+<td>Live Edit on or off</td>
+</tr>
+<tr>
+<td><strong>Scroll</strong></td>
+<td>Moves a confirmed selection the way you look, or makes one that isn't confirmed yet larger or smaller</td>
+</tr>
+<tr>
+<td><strong>Alt + scroll</strong></td>
+<td>Choose an action from the list: Set, Walls, Replace, Delete, Stack, Copy, Paste, …</td>
+</tr>
+<tr>
+<td>Hold <strong>Shift</strong>, then press <strong>Alt</strong></td>
+<td>Do it</td>
+</tr>
+<tr>
+<td>Scroll up past the first hotbar slot, then once more</td>
+<td>Switch between <em>Edit</em> and <em>Display entity</em></td>
+</tr>
+</tbody>
+</table>
+<a class="shot" href="images/live-edit.webp"><img src="images/live-edit.webp" alt="Live Edit: the list of actions beside the hotbar, and a selected cottage" width="1600" height="900" loading="lazy"></a>
 <h2 id="controls--inside-the-editor">Inside the editor</h2>
 <p><strong>Ctrl + C / X / V / Z / Y</strong> copy, cut, paste, undo and redo. <strong>Delete</strong>
 deletes the selection (in Path/Geometry it removes the picked points). Your Studio Tools
@@ -392,6 +432,7 @@ clipboards:</p>
 </tr>
 </tbody>
 </table>
+<a class="shot" href="images/move-handles.webp"><img src="images/move-handles.webp" alt="The handles on a selected cottage: arrows for each direction, a ring to turn it and a check mark" width="720" height="550" loading="lazy"></a>
 <h2 id="controls--navigation-editor-open">Navigation (editor open)</h2>
 <table>
 <thead>
@@ -577,17 +618,24 @@ along: see <a href="#tools--what-a-copy-takes-along">Tools</a>.</p>
 <td>Flying speed</td>
 </tr>
 <tr>
+<td>Biome</td>
+<td>Radius</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
 <td>Array</td>
+<td>Number of copies</td>
 <td>—</td>
 <td>—</td>
-<td>Copy count</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
 <p><strong>Tip:</strong> the <strong>Help → Controls</strong> overlay in-game shows this same cheat-sheet
 on one card (Esc or click closes it).</p>
-</blockquote></div></section>
+</blockquote>
+<a class="shot" href="images/controls.webp"><img src="images/controls.webp" alt="The Controls sheet inside the editor" width="1600" height="900" loading="lazy"></a></div></section>
 <section id="quick-tools"><div class="page"><h1 id="quick-tools--quick-tools">Quick Tools</h1>
 <p>Small helpers for building by hand. You stay in the normal game: no editor, no
 selection, just your hotbar and mouse. Press <strong>R</strong> to open the panel, or the
@@ -611,6 +659,7 @@ stops at four times the normal speed there.</p>
 </ul>
 <p>The icons beside your hotbar show what is on. A dimmed icon means that tool is
 waiting for another one. Your tools and settings are remembered.</p>
+<a class="shot" href="images/quick-tools.webp"><img src="images/quick-tools.webp" alt="The Quick Tools panel: sixteen tools on the left, the settings of one on the right" width="1600" height="900" loading="lazy"></a>
 <h2 id="quick-tools--the-tools">The tools</h2>
 <h3 id="quick-tools--building">Building</h3>
 <table>
@@ -663,6 +712,9 @@ waiting for another one. Your tools and settings are remembered.</p>
 </tr>
 </tbody>
 </table>
+<a class="shot" href="images/quick-mirror.webp"><img src="images/quick-mirror.webp" alt="Mirror: what you place is repeated on the other side of the orange plane" width="1600" height="900" loading="lazy"></a>
+<a class="shot" href="images/quick-surface.webp"><img src="images/quick-surface.webp" alt="Surface: the plane that keeps a row of blocks flat against a wall" width="1600" height="900" loading="lazy"></a>
+<a class="shot" href="images/quick-precision.webp"><img src="images/quick-precision.webp" alt="Precision: pointing at the lower edge of a face makes the piston look down" width="1600" height="900" loading="lazy"></a>
 <h3 id="quick-tools--right-click">Right-click</h3>
 <p>Only one of these can be on at a time, since they all use right-click.</p>
 <table>
@@ -687,6 +739,7 @@ waiting for another one. Your tools and settings are remembered.</p>
 </tr>
 </tbody>
 </table>
+<a class="shot" href="images/quick-block-states.webp"><img src="images/quick-block-states.webp" alt="Block States: a list of what can be changed about a stair" width="1600" height="900" loading="lazy"></a>
 <h3 id="quick-tools--player">Player</h3>
 <table>
 <thead>
@@ -741,6 +794,7 @@ Clicking away from the selection clears it.</p>
 and the gold <strong>ring</strong> to rotate 90°. The right panel shows its size and volume,
 with <strong>Confirm selection</strong> and <strong>Clear selection</strong> pinned at the bottom and more
 under <strong>Rotate, flip, nudge</strong>.</p>
+<a class="shot" href="images/select-box.webp"><img src="images/select-box.webp" alt="A box selection around a cottage, with its size in the right panel" width="1040" height="832" loading="lazy"></a>
 <h3 id="tools--more-than-a-box">More than a box</h3>
 <p>The buttons at the top of the settings choose how you select:</p>
 <table>
@@ -771,9 +825,11 @@ under <strong>Rotate, flip, nudge</strong>.</p>
   touches. <strong>Reach</strong> is how far from your click it looks.</li>
 <li><strong>Depth</strong> (Lasso) is how many blocks behind the ones you see are taken too.</li>
 </ul>
+<a class="shot" href="images/select-connected.webp"><img src="images/select-connected.webp" alt="Connected: one click selected the whole roof" width="1600" height="900" loading="lazy"></a>
 <p><strong>Add and take away.</strong> Hold <strong>Ctrl</strong> and click to add to the selection, <strong>Ctrl</strong> and
 right-click to take away, in all three ways. Or press <strong>Add</strong> or <strong>Remove</strong> in the
 panel, so that every click does it.</p>
+<a class="shot" href="images/select-lasso.webp"><img src="images/select-lasso.webp" alt="Lasso: drawing around part of a roof" width="1544" height="600" loading="lazy"></a>
 <p>Fill, Replace, Delete, Copy, Cut, Move, Walls, Stack, Gradient and Noise fill change
 only what is selected, whatever its shape.</p>
 <h2 id="tools--sculpt-terrain">Sculpt (terrain)</h2>
@@ -788,6 +844,7 @@ nearest step — low ground <strong>builds up</strong>, high ground <strong>shav
 shapes plateaus rather than only carving) · <strong>Roughen</strong> (light scattered
 pitting) · <strong>Distort</strong> (rolling world-anchored waves) · <strong>Shatter</strong> (break into
 sunken slabs along Voronoi seams) · <strong>Slope</strong> (see below).</p>
+<a class="shot" href="images/sculpt.webp"><img src="images/sculpt.webp" alt="Sculpt: a hill raised out of flat ground, with the brush around the cursor" width="1600" height="900" loading="lazy"></a>
 <h3 id="tools--slope">Slope</h3>
 <p>Grades a <strong>finite, tilted rectangular surface</strong> — ideal for roads, highways,
 railways, embankments, retaining walls, canals, mountain passes and runways.
@@ -804,6 +861,7 @@ Best used in <strong>cursor mode</strong> (the tool follows the mouse cursor):</
 <li><strong>Release right-click</strong> to commit the whole surface as one undoable edit.</li>
 <li><strong>Left-click again</strong> to start a new slope.</li>
 </ol>
+<a class="shot" href="images/slope.webp"><img src="images/slope.webp" alt="Slope: a tilted plane from the ground up to a raised platform, before it is built" width="2152" height="832" loading="lazy"></a>
 <p>The right panel shows the live <strong>angle</strong>, <strong>height difference (Δh)</strong>,
 <strong>run</strong> and <strong>Euclidean distance</strong>, plus a <strong>Width</strong> slider and a <strong>Reset</strong>
 button. Very large slopes are batched into a single efficient edit.</p>
@@ -821,9 +879,21 @@ button. Very large slopes are batched into a single efficient edit.</p>
   boundary lines) · Blobs (lava-lamp metaballs) · Static (per-block mix) ·
   Scatter (blobs with dithered edges), with a live preview swatch and a <strong>Size</strong>.</li>
 </ul>
-<h2 id="tools--paint-brush">Paint Brush</h2>
-<p>Freehand block placing: paints your material wherever you click or drag, using
-the current brush shape and radius.</p>
+<a class="shot" href="images/paint.webp"><img src="images/paint.webp" alt="Paint: podzol, moss, dirt and gravel mixed over the grass" width="1600" height="900" loading="lazy"></a>
+<h3 id="tools--mask">Mask</h3>
+<p>With <strong>Sculpt</strong> and <strong>Paint</strong>, the <strong>Mask</strong> card limits which blocks the brush may
+touch. Turn it on, then:</p>
+<ul>
+<li><strong>Only these blocks</strong> — the brush leaves every other block alone.</li>
+<li><strong>Surface</strong> — only blocks with a side open to the air. <strong>Sky</strong> — only blocks with
+  nothing above them.</li>
+<li><strong>Above</strong> / <strong>Below</strong> — only blocks on top of, or under, a block you choose.</li>
+<li><strong>Height</strong> — only blocks between two heights.</li>
+<li><strong>Invert</strong> — touches exactly what the filters would skip.</li>
+</ul>
+<p>If several are on, a block has to pass all of them. <strong>More filters…</strong> shows all but
+the first.</p>
+<a class="shot" href="images/mask.webp"><img src="images/mask.webp" alt="The Mask card below the Paint settings, set to grass blocks only" width="1600" height="900" loading="lazy"></a>
 <h2 id="tools--scatter">Scatter</h2>
 <p>Scatters objects across terrain <strong>inside the brush</strong> — the natural-detail tool
 for trees, rocks, foliage and props.</p>
@@ -846,10 +916,12 @@ for trees, rocks, foliage and props.</p>
   turning and clumping read true before you paint.</li>
 </ul>
 <p><strong>Paint to place</strong> — each stroke lands as one <strong>undoable</strong> edit (<strong>Ctrl+Z</strong>).</p>
+<a class="shot" href="images/scatter.webp"><img src="images/scatter.webp" alt="Scatter: small trees, rocks, flowers and grass painted over a field" width="1600" height="900" loading="lazy"></a>
 <h2 id="tools--gradient">Gradient</h2>
 <p>A Photoshop-style dithered fade between <strong>two material swatches</strong> (A → B).
 Choose <strong>Linear</strong> or <strong>Radial</strong>, run it along the selection's tallest axis or
 <strong>click two blocks</strong> to aim the fade at any angle, then <strong>Apply</strong>.</p>
+<a class="shot" href="images/gradient.webp"><img src="images/gradient.webp" alt="Gradient: a tower that fades from dark tiles at the bottom to calcite at the top" width="1600" height="900" loading="lazy"></a>
 <h2 id="tools--symmetry">Symmetry</h2>
 <p>The <strong>Symmetry</strong> card repeats what you do on the other sides, with every tool that
 places blocks, and pastes too.</p>
@@ -860,10 +932,12 @@ places blocks, and pastes too.</p>
   blocks wide, <em>Between</em> an even number.</li>
 <li>Stairs, doors and signs turn to match. One <strong>Ctrl+Z</strong> takes back all sides.</li>
 </ul>
+<a class="shot" href="images/symmetry.webp"><img src="images/symmetry.webp" alt="Symmetry in a circle: placing one pillar places all eight" width="1600" height="900" loading="lazy"></a>
 <h2 id="tools--your-last-copies">Your last copies</h2>
 <p>The <strong>Copies</strong> card keeps the last ten things you copied, as small pictures. Click
 one to carry it again. The <strong>pin</strong> in its corner keeps it, also after you leave the
 game (up to 12), and the <strong>✕</strong> forgets it.</p>
+<a class="shot" href="images/copies.webp"><img src="images/copies.webp" alt="The clipboard card and the Copies card with your last copies" width="1600" height="900" loading="lazy"></a>
 <h2 id="tools--what-a-copy-takes-along">What a copy takes along</h2>
 <p>Three switches on the clipboard card, also under <strong>Actions</strong> in the right panel:</p>
 <table>
@@ -895,6 +969,7 @@ game (up to 12), and the <strong>✕</strong> forgets it.</p>
 <p>All three start switched on and are remembered. Copy, cut, paste and move follow
 them, and undo brings everything back. On servers, <strong>Entities</strong> and <strong>Contents</strong> need
 the Compbuild plugin. Players, dropped items and arrows are never copied.</p>
+<a class="shot" href="images/paste.webp"><img src="images/paste.webp" alt="Carrying a copied camp: the yellow box is the armor stand that comes along" width="1600" height="900" loading="lazy"></a>
 <h2 id="tools--transform-clipboard">Transform (clipboard)</h2>
 <p>Shapes the <strong>clipboard</strong> before you place it. Copy something, then:</p>
 <ul>
@@ -905,15 +980,19 @@ the Compbuild plugin. Players, dropped items and arrows are never copied.</p>
 </ul>
 <p>A textured ghost shows the exact result on top of the block you point at; click
 to place (and place again — settings stay until <strong>Reset</strong>).</p>
+<a class="shot" href="images/transform.webp"><img src="images/transform.webp" alt="Transform: a copy of the cottage turned by 30 degrees" width="1600" height="900" loading="lazy"></a>
 <h2 id="tools--array">Array</h2>
-<p>Places repeated copies of the clipboard in a line: set the count with
-<strong>Ctrl+wheel</strong>, then click a block to set the step direction/spacing. Air is
+<p>Repeats what you selected in a row: set <strong>Copies</strong> (the wheel does it too), then click
+the block where the first copy's corner goes. That sets the direction and the distance
+for all of them; click higher and they climb like stairs. Air is
 skipped so copies overlay terrain. Chest contents, signs and entities come along if
 <strong>Contents</strong> and <strong>Entities</strong> are on.</p>
+<a class="shot" href="images/array.webp"><img src="images/array.webp" alt="Array: four copies of a column in a row" width="1600" height="900" loading="lazy"></a>
 <h2 id="tools--path">Path</h2>
 <p>Click to drop points; a <strong>live ghost</strong> shows the exact blocks the path will
 place. The settings are in the right panel, with <strong>Build path</strong> pinned at its
 bottom.</p>
+<a class="shot" href="images/path.webp"><img src="images/path.webp" alt="Path: a smooth curve through four points, shown before it is built" width="1600" height="900" loading="lazy"></a>
 <p><strong>Types:</strong> <strong>Line</strong> (1-wide) · <strong>Band</strong> (adjustable-width path/wall) · <strong>Drape</strong>
 (sags like rope, or arches) · <strong>Smooth</strong> (curve through every point) ·
 <strong>Curve</strong> (pulled toward interior points). Choose <strong>Clipboard</strong> instead of
@@ -924,6 +1003,7 @@ a double-click picks up the whole path. See <a href="#controls">Controls</a>.</p
 clipboard, the wheel sets your flying speed. While you fly it does so with every tool.</p>
 <p><strong>Preview colours:</strong> green is new, orange replaces a block, and blocks that
 already match are left out. <strong>H</strong> switches Tinted → Textured → Outline.</p>
+<a class="shot" href="images/path-styles.webp"><img src="images/path-styles.webp" alt="The three preview styles: Tinted, Textured and Outline" width="2492" height="520" loading="lazy"></a>
 <p><strong>After building,</strong> the points and guides stay. Add more and press <strong>Build path</strong>
 again to carry on, or press <strong>New path</strong> to start another. <strong>Ctrl+Z</strong> takes back
 the blocks first, then the points.</p>
@@ -939,12 +1019,32 @@ the blocks first, then the points.</p>
 <li><strong>Build path</strong>. If it runs backwards, change <strong>Facing</strong>; the arrow on the
    clipboard card shows the direction.</li>
 </ol>
+<a class="shot" href="images/path-road.webp"><img src="images/path-road.webp" alt="A copied piece of road repeated along a curve" width="1600" height="900" loading="lazy"></a>
 <p>With <strong>Contents</strong> and <strong>Entities</strong> on, every piece along the path brings its chests,
 signs, armor stands and displays, turned the way the path runs.</p>
+<a class="shot" href="images/path-road-built.webp"><img src="images/path-road-built.webp" alt="The finished road" width="1240" height="832" loading="lazy"></a>
 <h2 id="tools--geometry">Geometry</h2>
-<p>Plots exact shapes from a few clicked points — lines, circles, spheres, domes,
-cylinders and more, hollow or filled. <strong>Keep existing</strong> places into air only.
-Points move like path points and have their own <strong>Ctrl+Z</strong>.</p>
+<p>Builds surfaces and solids between points you click: at least three, at any height.
+Good for awnings, sails, odd roofs and ramps.</p>
+<ul>
+<li><strong>Sheet</strong> — a surface that fans out from the first point.</li>
+<li><strong>Ribbon</strong> — a band that grows point by point.</li>
+<li><strong>Solid</strong> — everything between the points, filled in.</li>
+</ul>
+<p><strong>Keep existing</strong> places into air only. <strong>Build shape</strong> at the bottom places the
+blocks. Points move like path points and have their own <strong>Ctrl+Z</strong>.</p>
+<a class="shot" href="images/geometry.webp"><img src="images/geometry.webp" alt="Geometry: a sheet stretched between four points" width="1600" height="900" loading="lazy"></a>
+<h2 id="tools--shape">Shape</h2>
+<p>Places a solid in your material: <strong>Box</strong>, <strong>Cylinder</strong>, <strong>Sphere</strong>, <strong>Dome</strong>, <strong>Cone</strong>,
+<strong>Pyramid</strong>, <strong>Triangle</strong> or <strong>Wedge</strong>. Set <strong>Width</strong>, <strong>Height</strong> and <strong>Depth</strong> (up to 64
+each); different sizes give stretched shapes. <strong>Hollow</strong> builds only the shell, with a
+<strong>Wall</strong> up to 8 thick. The preview follows the cursor, and a click places it.</p>
+<a class="shot" href="images/shape.webp"><img src="images/shape.webp" alt="Shape: a hollow glass dome before it is placed" width="1600" height="900" loading="lazy"></a>
+<h2 id="tools--text">Text</h2>
+<p>Writes block letters in your material. Click the text field to type, then choose a font
+(<strong>Pixel</strong>, <strong>Bold</strong> or <strong>Italic</strong>), the <strong>Size</strong>, and whether it stands <strong>Upright</strong> like
+a sign or lies <strong>Flat</strong> on the ground. It faces the way you look; a click places it.</p>
+<a class="shot" href="images/text.webp"><img src="images/text.webp" alt="Text: the word HELLO in orange blocks" width="1600" height="900" loading="lazy"></a>
 <h2 id="tools--display">Display</h2>
 <p>Moves, turns and resizes <strong>block and item displays</strong>: blocks and items that can stand
 anywhere, at any angle and in any size.</p>
@@ -963,21 +1063,28 @@ anywhere, at any angle and in any size.</p>
   away, and <strong>Full size</strong> makes it as large as a normal block.</li>
 <li><strong>Ctrl+D</strong> duplicates, <strong>Delete</strong> deletes, the <strong>arrow keys</strong> and <strong>Page Up / Down</strong>
   move it one step. Each is one <strong>Ctrl+Z</strong>.</li>
+</ul>
+<a class="shot" href="images/display.webp"><img src="images/display.webp" alt="Display: a picked block display with the rings that turn it" width="1600" height="900" loading="lazy"></a>
+<ul>
 <li><strong>In Live Edit</strong>, choose the <em>Display entity</em> mode. <strong>Alt+scroll</strong> picks Move, Turn,
   Tilt, Size or Stretch, and the wheel does it to the display you picked.</li>
 </ul>
+<a class="shot" href="images/live-display.webp"><img src="images/live-display.webp" alt="Changing a display in Live Edit" width="1600" height="900" loading="lazy"></a>
 <p>Text displays can be moved and turned, but their text can't be changed here. On a
 server, displays need plugin 5.0 or newer.</p>
+<a class="shot" href="images/display-size.webp"><img src="images/display-size.webp" alt="The knobs that stretch a display" width="1600" height="900" loading="lazy"></a>
 <h2 id="tools--measure">Measure</h2>
 <p>Click two blocks. The panel shows the distance between them, how much higher one is,
 the slope, and how many blocks are in the box around them. <strong>Select</strong> turns that box
 into a selection.</p>
+<a class="shot" href="images/measure.webp"><img src="images/measure.webp" alt="Measure: a line from the ground to the ridge of a roof, with the numbers in the panel" width="1600" height="900" loading="lazy"></a>
 <h2 id="tools--biome">Biome</h2>
 <p>Paints <strong>biomes</strong> with the same noise patterns as Paint: build a weighted biome
 palette (<strong>+ Biome</strong> opens the chooser), pick Pattern/Size/Radius/Shape, and
-click. Applied via vanilla <code>/fillbiome</code> (so you need permission for that
-command — cheats on in singleplayer, operator on a server); each stroke snapshots what it replaced,
+click. In your own worlds it just works; on a server you need permission for the
+vanilla command <code>/fillbiome</code>. Each stroke remembers what it replaced,
 so <strong>Ctrl+Z paints the old biomes back</strong> while the Biome tool is active.</p>
+<a class="shot" href="images/biome.webp"><img src="images/biome.webp" alt="Biome: the grass takes the colours of the painted biomes" width="1600" height="900" loading="lazy"></a>
 <hr />
 <p>Every geometry edit is a single <strong>undoable</strong> operation backed by the same
 tested engine. See <strong><a href="#controls">Controls</a></strong> for keys and <strong><a href="#multiplayer-paper">Multiplayer (Paper)</a></strong>
@@ -998,6 +1105,7 @@ picker. <strong>Type to search</strong>, click a block to choose it, or click ou
 <li>Blocks with <strong>states</strong> (which way stairs face, a log's axis…) show a list for
   each one under the material.</li>
 </ul>
+<a class="shot" href="images/picker-search.webp"><img src="images/picker-search.webp" alt="Searching for stairs in the block picker" width="840" height="540" loading="lazy"></a>
 <h2 id="materials-palettes-presets--recent-materials">Recent materials</h2>
 <p>The row under the material holds your last ones — picked, eyedropped, or swapped —
 newest first, with the active one outlined. Click any to use it again.</p>
@@ -1014,6 +1122,7 @@ reds", etc.</p>
 <li>On a server with the plugin, open a palette and press <strong>Share with the team</strong>. What
   others share is listed under <strong>From the team</strong>; <strong>＋</strong> adds it to your own.</li>
 </ul>
+<a class="shot" href="images/palettes.webp"><img src="images/palettes.webp" alt="The Palettes card with three saved palettes" width="640" height="766" loading="lazy"></a>
 <h2 id="materials-palettes-presets--per-tool-presets">Per-tool presets</h2>
 <p><strong>Sculpt</strong>, <strong>Paint</strong>, and <strong>Biome</strong> each have <strong>three preset slots</strong> at the top
 of their settings:</p>
@@ -1044,6 +1153,7 @@ startup.</p></div></section>
 <li><strong>Import</strong> loads it onto the clipboard, named after the file, ready to place
   like any copy.</li>
 </ul>
+<a class="shot" href="images/import.webp"><img src="images/import.webp" alt="The thumbnail browser with a few saved builds" width="1600" height="900" loading="lazy"></a>
 <h3 id="schematics--organising-in-editor">Organising in-editor</h3>
 <ul>
 <li><strong>Create folders without leaving the game:</strong> the <strong>+ Folder</strong> toolbar button
@@ -1076,6 +1186,7 @@ silent overwrites. Files are written to a temporary file first and swapped in,
 so a crash mid-save never leaves a broken schematic behind. The clipboard card
 shows the name, and its thumbnail matches what you'd paste — including the
 Transform tool's pending rotation/scale.</p>
+<a class="shot" href="images/save-schematic.webp"><img src="images/save-schematic.webp" alt="Naming a schematic before it is saved" width="800" height="300" loading="lazy"></a>
 <h2 id="schematics--formats-fidelity">Formats &amp; fidelity</h2>
 <ul>
 <li><strong><code>.schem</code></strong> — Sponge v1–3 read, v2 write. The primary format.</li>
@@ -1109,6 +1220,7 @@ button at its right end closes the editor and opens <a href="#quick-tools">Quick
   editor is open.</li>
 <li><strong>Clear selection</strong> / <strong>Drop clipboard</strong></li>
 </ul>
+<a class="shot" href="images/menus.webp"><img src="images/menus.webp" alt="The File and Edit menus" width="1424" height="470" loading="lazy"></a>
 <h2 id="top-bar-settings--views">Views</h2>
 <ul>
 <li><strong>Save this view…</strong> — remembers where you are and which way you look. Click its name
@@ -1116,6 +1228,7 @@ button at its right end closes the editor and opens <a href="#quick-tools">Quick
 <li><strong>Go to a builder</strong> — on a server with the plugin, everyone who is building in this
   world. Click a name to go there.</li>
 </ul>
+<a class="shot" href="images/views.webp"><img src="images/views.webp" alt="The Views menu with three saved views" width="900" height="500" loading="lazy"></a>
 <h2 id="top-bar-settings--settings">Settings</h2>
 <p>Editor-wide view preferences:</p>
 <ul>
@@ -1135,6 +1248,7 @@ button at its right end closes the editor and opens <a href="#quick-tools">Quick
   as you change it. See <a href="#languages">Languages</a>.</li>
 <li><strong>Restore view defaults</strong> — reset the above.</li>
 </ul>
+<a class="shot" href="images/settings.webp"><img src="images/settings.webp" alt="The Settings menu" width="900" height="560" loading="lazy"></a>
 <p>On a multiplayer server the right end of the bar shows the link status:
 <code>linked — plugin vX</code>, <code>refused — …</code> or <code>no reply …</code>. See <a href="#multiplayer-paper">Multiplayer (Paper)</a>.</p>
 <blockquote>
@@ -1157,6 +1271,7 @@ the bottom. The <strong>?</strong> next to the tool's name explains it, and Scul
 Biome have three <strong>preset slots</strong> (<a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a>). Click a
 card's title to fold it away. The <strong>Inspect</strong> tab shows what's under the cursor,
 in the selection and in the clipboard.</p>
+<a class="shot" href="images/history.webp"><img src="images/history.webp" alt="The History card: click an edit to go back to it" width="1600" height="900" loading="lazy"></a>
 <p>The <strong>rail</strong> keeps every tool visible at any resolution. <strong>Drag its title</strong> to
 move it; <strong>drag its right edge</strong> for icons only, icons with names, or large icons.</p>
 <p><strong>Drag the left edge of the right panel</strong> to make it wider or narrower.</p>
@@ -1230,6 +1345,7 @@ change it, so it survives a crash as well as a normal quit.</p>
 <p>Each pack covers the tool rail, panel headings, buttons, tool settings and their
 hover explanations, the live-edit HUD and the status bar. Keybind names are translated in
 Minecraft's own Controls screen as well.</p>
+<a class="shot" href="images/languages.webp"><img src="images/languages.webp" alt="The editor in German and in Simplified Chinese" width="3224" height="900" loading="lazy"></a>
 <p>Anything a pack does not cover simply renders in English, so a partial
 translation is still perfectly usable — there are no missing-key placeholders.</p>
 <h2 id="languages--fonts">Fonts</h2>

@@ -31,6 +31,8 @@ Each pack covers the tool rail, panel headings, buttons, tool settings and their
 hover explanations, the live-edit HUD and the status bar. Keybind names are translated in
 Minecraft's own Controls screen as well.
 
+![The editor in German and in Simplified Chinese](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/languages.webp)
+
 Anything a pack does not cover simply renders in English, so a partial
 translation is still perfectly usable — there are no missing-key placeholders.
 

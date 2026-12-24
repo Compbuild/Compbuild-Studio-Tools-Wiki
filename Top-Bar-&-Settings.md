@@ -20,12 +20,16 @@ The full edit set, grouped with its shortcuts:
   editor is open.
 - **Clear selection** / **Drop clipboard**
 
+![The File and Edit menus](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/menus.webp)
+
 ## Views
 
 - **Save this view…** — remembers where you are and which way you look. Click its name
   to jump back. Every world and server has its own list.
 - **Go to a builder** — on a server with the plugin, everyone who is building in this
   world. Click a name to go there.
+
+![The Views menu with three saved views](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/views.webp)
 
 ## Settings
 
@@ -46,6 +50,8 @@ Editor-wide view preferences:
   Minecraft's own language setting; the other choices pin one. Saved as soon
   as you change it. See [[Languages]].
 - **Restore view defaults** — reset the above.
+
+![The Settings menu](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/settings.webp)
 
 On a multiplayer server the right end of the bar shows the link status:
 `linked — plugin vX`, `refused — …` or `no reply …`. See [[Multiplayer (Paper)]].
@@ -70,6 +76,8 @@ the bottom. The **?** next to the tool's name explains it, and Sculpt, Paint and
 Biome have three **preset slots** ([[Materials, Palettes & Presets]]). Click a
 card's title to fold it away. The **Inspect** tab shows what's under the cursor,
 in the selection and in the clipboard.
+
+![The History card: click an edit to go back to it](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/history.webp)
 
 The **rail** keeps every tool visible at any resolution. **Drag its title** to
 move it; **drag its right edge** for icons only, icons with names, or large icons.

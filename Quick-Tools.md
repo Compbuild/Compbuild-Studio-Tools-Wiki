@@ -25,6 +25,8 @@ stops at four times the normal speed there.
 The icons beside your hotbar show what is on. A dimmed icon means that tool is
 waiting for another one. Your tools and settings are remembered.
 
+![The Quick Tools panel: sixteen tools on the left, the settings of one on the right](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/quick-tools.webp)
+
 ## The tools
 
 ### Building
@@ -42,6 +44,12 @@ waiting for another one. Your tools and settings are remembered.
 | **Randomize** | Each block comes from a mix: your hotbar, or blocks you choose with a share for each. |
 | **Freeze Updates** | Blocks you place stay exactly as they are. Sand doesn't fall, fences don't connect, flowers don't pop off. *Let blocks update again* undoes this around you. |
 
+![Mirror: what you place is repeated on the other side of the orange plane](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/quick-mirror.webp)
+
+![Surface: the plane that keeps a row of blocks flat against a wall](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/quick-surface.webp)
+
+![Precision: pointing at the lower edge of a face makes the piston look down](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/quick-precision.webp)
+
 ### Right-click
 
 Only one of these can be on at a time, since they all use right-click.
@@ -51,6 +59,8 @@ Only one of these can be on at a time, since they all use right-click.
 | **Swap** | Right-click a block to replace it with the one in your hand. Stairs stay stairs that face the same way. Chests and the like still open; sneak to swap them. |
 | **Rotate** | Right-click to turn a block. With **Ctrl** it flips upside down. |
 | **Block States** | Left-click picks what to change, right-click changes it. **Ctrl** goes backwards. |
+
+![Block States: a list of what can be changed about a stair](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/quick-block-states.webp)
 
 ### Player
 

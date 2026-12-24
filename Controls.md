@@ -28,7 +28,6 @@ Tools action wins the key so you never trigger both. **Ctrl + Z / Ctrl + Y**
 work everywhere. Undo history is kept **per dimension** and cleared when you
 leave the world, so an undo never touches a different world.
 
-
 **R** opens [[Quick Tools]] during ordinary play. While Live Edit is on it rotates
 the clipboard instead.
 
@@ -40,6 +39,20 @@ punctuation, accents and non-Latin scripts all work. **Ctrl + V** pastes,
 **Ctrl + Backspace** deletes a word, **Delete** or **Ctrl + A** clears the
 box, **Enter** confirms and **Esc** cancels. The Text tool only accepts
 characters its block font can draw, so nothing you type silently disappears.
+
+## Live Edit
+
+Edits a selection or a display while you walk around, without opening the editor.
+
+| Input | Action |
+| --- | --- |
+| Tap **Alt** | Live Edit on or off |
+| **Scroll** | Moves a confirmed selection the way you look, or makes one that isn't confirmed yet larger or smaller |
+| **Alt + scroll** | Choose an action from the list: Set, Walls, Replace, Delete, Stack, Copy, Paste, … |
+| Hold **Shift**, then press **Alt** | Do it |
+| Scroll up past the first hotbar slot, then once more | Switch between *Edit* and *Display entity* |
+
+![Live Edit: the list of actions beside the hotbar, and a selected cottage](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/live-edit.webp)
 
 ## Inside the editor
 
@@ -64,6 +77,8 @@ clipboards:
 | **Arrow keys**, **Page Up / Down** | Nudge by one block; with **Shift**, by eight |
 | **Shift + click** a point | Pick several points |
 | **Double-click** a point | Pick up all the points |
+
+![The handles on a selected cottage: arrows for each direction, a ring to turn it and a check mark](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/move-handles.webp)
 
 ## Navigation (editor open)
 
@@ -137,7 +152,10 @@ These apply while you stand still. While you fly, the wheel sets the flying spee
 | Scatter | Size (radius) | — | — |
 | Path | Width | Height | Slack |
 | Path, repeating the clipboard | Flying speed | Flying speed | Flying speed |
-| Array | — | — | Copy count |
+| Biome | Radius | — | — |
+| Array | Number of copies | — | — |
 
 > **Tip:** the **Help → Controls** overlay in-game shows this same cheat-sheet
 > on one card (Esc or click closes it).
+
+![The Controls sheet inside the editor](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/controls.webp)
