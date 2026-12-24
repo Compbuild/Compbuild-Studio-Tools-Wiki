@@ -79,6 +79,7 @@ command blocks.
 | Key | Default | Meaning |
 | --- | ------- | ------- |
 | `edit-displays` | true | Moving, turning, resizing, making and deleting block and item displays, with `compbuild.edit`. |
+| `jump-to-views` | true | Lets players in Creative or Spectator mode with `compbuild.edit` jump to views they saved, or to another builder. This moves them there at once. |
 | `show-builders` | true | Shows builders the boxes that others are selecting or pasting, with their names. |
 | `shared-library.enabled` | true | Schematics and palettes that everyone shares. |
 | `shared-library.max-file-kb` | 2048 | The largest file (1 to 32768). |
