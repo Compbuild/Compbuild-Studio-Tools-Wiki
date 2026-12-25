@@ -2,8 +2,14 @@
 
 ### Which Minecraft version does it need?
 
-**1.21.11 (Java Edition)** on **Fabric**, with Fabric API and Java 21. Other
+**26.3 (Java Edition)** on **Fabric**, with Fabric API and Java 25. Other
 versions aren't supported.
+
+### Can I keep my things from the 1.21.11 version?
+
+Yes. Settings, presets, palettes, pinned copies and schematics carry over, and so do
+blocks you kept from updating with [[Quick Tools|Quick-Tools]]. Make a backup of your
+world before you open it in a newer Minecraft: that step can't be undone.
 
 ### Does it work in singleplayer?
 

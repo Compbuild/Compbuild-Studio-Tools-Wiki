@@ -13,7 +13,7 @@ Both jars are built together, so they always share a wire protocol — see
 
 ## Client mod (players)
 
-1. Install **Fabric Loader** (≥ 0.19.3) for Minecraft **1.21.11**, and
+1. Install **Fabric Loader** (≥ 0.20.1) for Minecraft **26.3**, and
    **[Fabric API](https://modrinth.com/mod/fabric-api)**.
 2. Drop `compbuild-studio-tools-<version>.jar` into your instance's **`mods/`**
    folder. (In the vanilla launcher this is `<game-dir>/mods`; in
@@ -45,7 +45,8 @@ See **[[Multiplayer (Paper)]]** for the full setup, but in short:
 
 ## Compatibility
 
-- **Minecraft:** 1.21.11 (Java). Other versions are not supported.
-- **Java:** 21+ (required by Minecraft 1.21).
+- **Minecraft:** 26.3 (Java). Other versions are not supported.
+- **Java:** 25+ (required by Minecraft 26.3; its launcher brings it along).
+- **Server:** Paper 26.3, also on Java 25.
 - **Singleplayer** works out of the box. **Multiplayer** needs the Paper plugin
   (see [[Multiplayer (Paper)]]).

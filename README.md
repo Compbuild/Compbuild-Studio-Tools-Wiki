@@ -1,11 +1,11 @@
 # Compbuild Studio Tools
 
-An original, in-game **CAD-style world editor** for **Minecraft Java 1.21.11
+An original, in-game **CAD-style world editor** for **Minecraft Java 26.3
 (Fabric)** — a docked editor with a tool rail, live previews, reversible
 history, and a clean monochrome/orange UI. Build fast in singleplayer, or on a
 Paper server with the companion plugin.
 
-> **5.0.1-beta — expect bugs, and more tools and fixes are still coming.**
+> **5.0.2-beta, for Minecraft 26.3 — expect bugs, and more tools and fixes are still coming.**
 
 **New in 5.0:** [connected, lasso and combined selections](<Tools.md#more-than-a-box>),
 [your last copies](<Tools.md#your-last-copies>), [symmetry](<Tools.md#symmetry>),
@@ -71,7 +71,7 @@ Paper server with the companion plugin.
 
 | | |
 | --- | --- |
-| Minecraft | 1.21.11 (Java Edition) |
-| Loader | Fabric Loader ≥ 0.19.3 + Fabric API |
-| Java | 21+ |
-| Server (optional) | Paper/Spigot 1.21.x for multiplayer |
+| Minecraft | 26.3 (Java Edition) |
+| Loader | Fabric Loader ≥ 0.20.1 + Fabric API for 26.3 |
+| Java | 25+ (comes with the Minecraft launcher) |
+| Server (optional) | Paper 26.3 for multiplayer |

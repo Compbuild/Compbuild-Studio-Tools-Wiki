@@ -1,7 +1,7 @@
 # Multiplayer (Paper)
 
 Compbuild Studio Tools edits multiplayer worlds through a **server companion
-plugin** for Paper/Spigot. The client mod computes each edit from what you can
+plugin** for Paper. The client mod computes each edit from what you can
 see; the plugin **validates** it (permission + size), **applies** it with full
 server authority in per-tick batches, and keeps your **undo/redo history on the
 server**. Everyone nearby sees the result immediately — other players don't need

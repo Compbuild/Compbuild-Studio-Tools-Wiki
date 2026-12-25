@@ -62,17 +62,17 @@ main .shot img{display:block;max-width:100%;height:auto;border:1px solid var(--b
 <div class="topbar"><button id="menu">☰ Menu</button><b>Compbuild Studio Tools</b></div>
 <div class="layout">
 <aside class="side">
-  <div class="brand"><span class="mark"></span><span><b>Compbuild Studio Tools</b><small>Wiki · v5.0.1-beta</small></span></div>
+  <div class="brand"><span class="mark"></span><span><b>Compbuild Studio Tools</b><small>Wiki · v5.0.2-beta</small></span></div>
   <nav><a href="#home">Home</a><a href="#installation">Installation</a><a href="#getting-started">Getting Started</a><a href="#controls">Controls</a><a href="#quick-tools">Quick Tools</a><a href="#tools">Tools</a><a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a><a href="#schematics">Schematics</a><a href="#top-bar-settings">Top Bar &amp; Settings</a><a href="#languages">Languages</a><a href="#multiplayer-paper">Multiplayer (Paper)</a><a href="#faq">FAQ</a></nav>
 </aside>
 <main>
 <section id="home"><div class="page"><h1 id="home--compbuild-studio-tools">Compbuild Studio Tools</h1>
-<p>An original, in-game <strong>CAD-style world editor</strong> for <strong>Minecraft Java 1.21.11
+<p>An original, in-game <strong>CAD-style world editor</strong> for <strong>Minecraft Java 26.3
 (Fabric)</strong> — a docked editor with a tool rail, live previews, reversible
 history, and a clean monochrome/orange UI. Build fast in singleplayer, or on a
 Paper server with the companion plugin.</p>
 <blockquote>
-<p><strong>5.0.1-beta — expect bugs, and more tools and fixes are still coming.</strong></p>
+<p><strong>5.0.2-beta, for Minecraft 26.3 — expect bugs, and more tools and fixes are still coming.</strong></p>
 </blockquote>
 <p><strong>New in 5.0:</strong> <a href="#tools--more-than-a-box">connected, lasso and combined selections</a>,
 <a href="#tools--your-last-copies">your last copies</a>, <a href="#tools--symmetry">symmetry</a>,
@@ -140,19 +140,19 @@ Paper server with the companion plugin.</p>
 <tbody>
 <tr>
 <td>Minecraft</td>
-<td>1.21.11 (Java Edition)</td>
+<td>26.3 (Java Edition)</td>
 </tr>
 <tr>
 <td>Loader</td>
-<td>Fabric Loader ≥ 0.19.3 + Fabric API</td>
+<td>Fabric Loader ≥ 0.20.1 + Fabric API for 26.3</td>
 </tr>
 <tr>
 <td>Java</td>
-<td>21+</td>
+<td>25+ (comes with the Minecraft launcher)</td>
 </tr>
 <tr>
 <td>Server (optional)</td>
-<td>Paper/Spigot 1.21.x for multiplayer</td>
+<td>Paper 26.3 for multiplayer</td>
 </tr>
 </tbody>
 </table></div></section>
@@ -184,7 +184,7 @@ plugin</strong> is only for editing on a multiplayer server.</p>
 <a href="#faq">FAQ</a> on version compatibility.</p>
 <h2 id="installation--client-mod-players">Client mod (players)</h2>
 <ol>
-<li>Install <strong>Fabric Loader</strong> (≥ 0.19.3) for Minecraft <strong>1.21.11</strong>, and
+<li>Install <strong>Fabric Loader</strong> (≥ 0.20.1) for Minecraft <strong>26.3</strong>, and
    <strong><a href="https://modrinth.com/mod/fabric-api">Fabric API</a></strong>.</li>
 <li>Drop <code>compbuild-studio-tools-&lt;version&gt;.jar</code> into your instance's <strong><code>mods/</code></strong>
    folder. (In the vanilla launcher this is <code>&lt;game-dir&gt;/mods</code>; in
@@ -212,8 +212,9 @@ unzip and use the <code>.jar</code> inside (putting the zip in <code>mods/</code
 </ol>
 <h2 id="installation--compatibility">Compatibility</h2>
 <ul>
-<li><strong>Minecraft:</strong> 1.21.11 (Java). Other versions are not supported.</li>
-<li><strong>Java:</strong> 21+ (required by Minecraft 1.21).</li>
+<li><strong>Minecraft:</strong> 26.3 (Java). Other versions are not supported.</li>
+<li><strong>Java:</strong> 25+ (required by Minecraft 26.3; its launcher brings it along).</li>
+<li><strong>Server:</strong> Paper 26.3, also on Java 25.</li>
 <li><strong>Singleplayer</strong> works out of the box. <strong>Multiplayer</strong> needs the Paper plugin
   (see <a href="#multiplayer-paper">Multiplayer (Paper)</a>).</li>
 </ul></div></section>
@@ -1387,7 +1388,7 @@ the Minecraft language code, and add that code to the picker list. To fix a
 phrase in an existing language, edit its value — nothing else needs changing.</p></div></section>
 <section id="multiplayer-paper"><div class="page"><h1 id="multiplayer-paper--multiplayer-paper">Multiplayer (Paper)</h1>
 <p>Compbuild Studio Tools edits multiplayer worlds through a <strong>server companion
-plugin</strong> for Paper/Spigot. The client mod computes each edit from what you can
+plugin</strong> for Paper. The client mod computes each edit from what you can
 see; the plugin <strong>validates</strong> it (permission + size), <strong>applies</strong> it with full
 server authority in per-tick batches, and keeps your <strong>undo/redo history on the
 server</strong>. Everyone nearby sees the result immediately — other players don't need
@@ -1689,8 +1690,12 @@ chain — each side leaves a breadcrumb:</p>
 <p>See also <strong><a href="#faq">FAQ</a></strong> for mod/plugin version compatibility.</p></div></section>
 <section id="faq"><div class="page"><h1 id="faq--faq">FAQ</h1>
 <h3 id="faq--which-minecraft-version-does-it-need">Which Minecraft version does it need?</h3>
-<p><strong>1.21.11 (Java Edition)</strong> on <strong>Fabric</strong>, with Fabric API and Java 21. Other
+<p><strong>26.3 (Java Edition)</strong> on <strong>Fabric</strong>, with Fabric API and Java 25. Other
 versions aren't supported.</p>
+<h3 id="faq--can-i-keep-my-things-from-the-12111-version">Can I keep my things from the 1.21.11 version?</h3>
+<p>Yes. Settings, presets, palettes, pinned copies and schematics carry over, and so do
+blocks you kept from updating with <a href="#quick-tools">Quick Tools</a>. Make a backup of your
+world before you open it in a newer Minecraft: that step can't be undone.</p>
 <h3 id="faq--does-it-work-in-singleplayer">Does it work in singleplayer?</h3>
 <p>Yes, out of the box. Multiplayer needs the <strong>Paper plugin</strong> — see
 <a href="#multiplayer-paper">Multiplayer (Paper)</a>.</p>
