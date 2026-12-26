@@ -114,6 +114,8 @@ hedges. Click the pencil to change the cross-section.
 
 ![Roads: a street that crosses a valley on a bridge, drawn before it is built](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/macro-roads.webp)
 
+![The same street and its bridge in the game, after building](https://raw.githubusercontent.com/Compbuild/Compbuild-Studio-Tools-Wiki/main/images/macro-built.webp)
+
 ### Zones and plots
 
 Mark what an area is for, divide the land along a road into plots, and put a building on
