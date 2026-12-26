@@ -67,5 +67,6 @@ Full details in **[[Tools]]** and **[[Controls]]**.
 ## Next steps
 
 - **[[Controls]]** — the complete key/mouse reference.
+- **[[Macro Editor]]** — hills, forests, roads and towns from above.
 - **[[Schematics]]** — import and export builds.
 - **[[Multiplayer (Paper)]]** — edit on a server.

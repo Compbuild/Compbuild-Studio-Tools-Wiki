@@ -1,7 +1,8 @@
 # Top Bar & Settings
 
 The top bar has five menus, plus the tool rail and status bar. The **Quick Tools**
-button at its right end closes the editor and opens [[Quick Tools]].
+button at its right end closes the editor and opens [[Quick Tools]]. **Macro Editor**
+beside it opens the view of the [[whole world|Macro-Editor]].
 
 ## File
 

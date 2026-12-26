@@ -135,6 +135,49 @@ speed, world border, loaded chunks, WorldGuard and other plugins. Refused blocks
 are put right on the player's screen at once. Frozen blocks are kept in
 `plugins/CompbuildStudioTools/frozen/` and survive restarts.
 
+### Macro Editor
+
+Players with **`compbuild.macro`** can look at the server's worlds from above and plan.
+Building needs **`compbuild.macro.build`** as well. Both are given to operators by
+default, and neither comes with `compbuild.edit`: seeing whole worlds is more than some
+servers want to allow.
+
+| Key under `macro-editor` | Default | Meaning |
+| --- | ------- | ------- |
+| `enabled` | true | The Macro Editor on this server at all. |
+| `building` | true | Off lets everyone look and plan, but nobody build. |
+| `other-worlds` | true | Look at worlds other than the one the player is in. |
+| `hidden-worlds` | `[]` | Worlds that nobody sees, by name or key. |
+| `areas` | `{}` | The only part of a world that is shown and may be changed: `world: [west, north, east, south]`. |
+| `max-columns` | 1000000 | The largest build, in columns of land (1000 × 1000). 0 is no limit. |
+| `max-blocks` | 10000000 | The largest build, in changed blocks. 0 is no limit. |
+| `blocks-per-tick`, `ms-per-tick` | 20000, 12 | How much is built each tick, whichever is reached first. Goes down by itself when the server is short of time. |
+| `threads` | 2 | Threads that read the world's files. |
+| `kb-per-second` | 4096 | The most that is sent to one player. |
+| `max-upload-mb` | 64 | The largest design a player may send. |
+| `keep-builds`, `keep-mb` | 30, 2048 | How many builds can be undone, and the disk space they may take. |
+| `log-builds` | true | Who built and undid what, in the server's log. |
+
+**What the server does itself.** The mod sends the design, never blocks. The server works
+the blocks out from its own world and checks permission, size, areas and WorldGuard. Land
+in regions where the player may not build stays as it is, and the player is told how
+much. Land that was never generated is neither shown nor built on.
+
+**Taking things back.** Everyone can undo their own builds under *Builds*, also after a
+restart. With `compbuild.macro.manage` you can do that for everyone, also from the
+console:
+
+| Command | |
+| --- | --- |
+| `/compbuildmacro list` | The last builds with number, player, size and state |
+| `/compbuildmacro stop [number]` | Stops one that is running |
+| `/compbuildmacro undo [number]` | Puts back what was there. Blocks somebody changed since then stay and are counted |
+| `/compbuildmacro redo [number]` | Builds it again |
+| `/compbuildmacro resume [number]` | Finishes one that was interrupted, for example by a crash |
+
+Data is kept in `plugins/CompbuildStudioTools/macro/`. Back up your worlds before anyone
+builds whole landscapes: undo is made with care, but it is no backup.
+
 ## Troubleshooting the handshake
 
 If tools say the plugin isn't detected even though it's installed, walk the
@@ -153,7 +196,7 @@ chain — each side leaves a breadcrumb:
    still reports no reply, look for a warning that the player hasn't announced
    the channel.
 4. If the handshake line never appears, a **proxy** (Velocity/BungeeCord) may be
-   filtering the `compbuild:edit1` channel — allow it, or connect directly.
+   filtering the `compbuild:edit1` and `compbuild:macro1` channels — allow them, or connect directly.
 5. Make sure you're on the **current client jar** — a stale jar is the most
    common cause. The decline message and the Settings "Server:" row both change
    wording between versions.

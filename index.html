@@ -62,8 +62,8 @@ main .shot img{display:block;max-width:100%;height:auto;border:1px solid var(--b
 <div class="topbar"><button id="menu">☰ Menu</button><b>Compbuild Studio Tools</b></div>
 <div class="layout">
 <aside class="side">
-  <div class="brand"><span class="mark"></span><span><b>Compbuild Studio Tools</b><small>Wiki · v5.1.0-beta</small></span></div>
-  <nav><a href="#home">Home</a><a href="#installation">Installation</a><a href="#getting-started">Getting Started</a><a href="#controls">Controls</a><a href="#quick-tools">Quick Tools</a><a href="#tools">Tools</a><a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a><a href="#schematics">Schematics</a><a href="#top-bar-settings">Top Bar &amp; Settings</a><a href="#languages">Languages</a><a href="#multiplayer-paper">Multiplayer (Paper)</a><a href="#faq">FAQ</a></nav>
+  <div class="brand"><span class="mark"></span><span><b>Compbuild Studio Tools</b><small>Wiki · v5.2.0-beta</small></span></div>
+  <nav><a href="#home">Home</a><a href="#installation">Installation</a><a href="#getting-started">Getting Started</a><a href="#controls">Controls</a><a href="#quick-tools">Quick Tools</a><a href="#macro-editor">Macro Editor</a><a href="#tools">Tools</a><a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a><a href="#schematics">Schematics</a><a href="#top-bar-settings">Top Bar &amp; Settings</a><a href="#languages">Languages</a><a href="#multiplayer-paper">Multiplayer (Paper)</a><a href="#faq">FAQ</a></nav>
 </aside>
 <main>
 <section id="home"><div class="page"><h1 id="home--compbuild-studio-tools">Compbuild Studio Tools</h1>
@@ -72,8 +72,9 @@ main .shot img{display:block;max-width:100%;height:auto;border:1px solid var(--b
 history, and a clean monochrome/orange UI. Build fast in singleplayer, or on a
 Paper server with the companion plugin.</p>
 <blockquote>
-<p><strong>5.1.0-beta, for Minecraft 26.3 — expect bugs, and more tools and fixes are still coming.</strong></p>
+<p><strong>5.2.0-beta, for Minecraft 26.3 — expect bugs, and more tools and fixes are still coming.</strong></p>
 </blockquote>
+<p><strong>New in 5.2:</strong> the <strong><a href="#macro-editor">Macro Editor</a></strong>, for whole landscapes, forests, roads and towns.</p>
 <p><strong>New in 5.0:</strong> <a href="#tools--more-than-a-box">connected, lasso and combined selections</a>,
 <a href="#tools--your-last-copies">your last copies</a>, <a href="#tools--symmetry">symmetry</a>,
 <a href="#tools--display">displays</a>, <a href="#tools--measure">measuring</a>,
@@ -105,6 +106,8 @@ Paper server with the companion plugin.</p>
 <li><strong>Biomes</strong> — paint biomes with the same noise patterns, undoably.</li>
 <li><strong>Schematics</strong> — import/export <code>.schem</code> / <code>.schematic</code> through a 3-D
   thumbnail browser with in-editor folders, icons, and favorites.</li>
+<li><strong>Macro Editor</strong> — see your whole world from above and shape it: mountains, rivers,
+  forests, roads, plots. Moves and replaces trees and houses that already stand there.</li>
 <li><strong>Quick Tools</strong> — sixteen small helpers for building by hand: fast placing and
   breaking, mirroring, air and free placement, rotating, swapping, faster flight
   and more. No editor needed.</li>
@@ -121,6 +124,7 @@ Paper server with the companion plugin.</p>
 <li><strong><a href="#getting-started">Getting Started</a></strong> — open the editor and make your first edit.</li>
 <li><strong><a href="#controls">Controls</a></strong> — every key and click.</li>
 <li><strong><a href="#quick-tools">Quick Tools</a></strong> — helpers for building by hand, without the editor.</li>
+<li><strong><a href="#macro-editor">Macro Editor</a></strong> — whole landscapes at once.</li>
 <li><strong><a href="#tools">Tools</a></strong> — the full tool reference.</li>
 <li><strong><a href="#materials-palettes-presets">Materials, Palettes &amp; Presets</a></strong> — materials, Air, recents, palettes, presets.</li>
 <li><strong><a href="#schematics">Schematics</a></strong> — import/export builds.</li>
@@ -274,6 +278,7 @@ read what it does. Good first tools:</p>
 <h2 id="getting-started--next-steps">Next steps</h2>
 <ul>
 <li><strong><a href="#controls">Controls</a></strong> — the complete key/mouse reference.</li>
+<li><strong><a href="#macro-editor">Macro Editor</a></strong> — hills, forests, roads and towns from above.</li>
 <li><strong><a href="#schematics">Schematics</a></strong> — import and export builds.</li>
 <li><strong><a href="#multiplayer-paper">Multiplayer (Paper)</a></strong> — edit on a server.</li>
 </ul></div></section>
@@ -291,6 +296,10 @@ its own dedicated category, separate from the vanilla binds). Defaults:</p>
 <tr>
 <td><strong>Home</strong></td>
 <td>Open/close the docked editor (<strong>Esc</strong> also closes)</td>
+</tr>
+<tr>
+<td><strong>End</strong></td>
+<td>Open/close the <strong><a href="#macro-editor">Macro Editor</a></strong></td>
 </tr>
 <tr>
 <td><strong>B</strong></td>
@@ -778,6 +787,170 @@ to do, so it rests until you switch <em>Swap</em> off.</p>
 is part of <code>compbuild.edit</code>. Protected regions, the world border and the server's
 limits on speed and distance all apply. If a block isn't allowed, it is put back
 on your screen right away. See <a href="#multiplayer-paper">Multiplayer (Paper)</a> for the settings.</p></div></section>
+<section id="macro-editor"><div class="page"><h1 id="macro-editor--macro-editor">Macro Editor</h1>
+<p>Shape whole landscapes, forests, roads and towns from above, in the world you play in.
+Raise a mountain, run a river past your village, plant a forest around it, then put it
+all into the world with one click. If you don't like it, take it back.</p>
+<p>Press <strong>End</strong>, or click <strong>Macro Editor</strong> at the top right of the editor. It works in your
+own worlds, and on servers with the Compbuild plugin if you are allowed to use it.</p>
+<blockquote>
+<p><strong>Make a backup first.</strong> Everything can be taken back, but this changes a lot of
+blocks at once, and it is still a beta.</p>
+</blockquote>
+<a class="shot" href="images/macro-editor.webp"><img src="images/macro-editor.webp" alt="The Macro Editor: tools and their settings on the left, the land in the middle with a new river, layers on the right" width="1920" height="1080" loading="lazy"></a>
+<h2 id="macro-editor--how-it-works">How it works</h2>
+<ol>
+<li><strong>You see your world.</strong> All of it that was ever generated, with its buildings, trees
+   and water. Looking around never generates new land.</li>
+<li><strong>You design.</strong> Everything you do goes onto layers. The world stays as it is, and
+   other players see nothing. Undo as much as you like.</li>
+<li><strong>You build.</strong> Click <strong>Build</strong>, read what will change, and click again. The blocks go
+   in a little at a time. You can keep looking around, or stop it.</li>
+<li><strong>You can take it back</strong> under <strong>Builds</strong> on the right, even days later. Whatever
+   somebody has changed there in the meantime stays.</li>
+</ol>
+<p>Your design is saved by itself, for every world and dimension.</p>
+<a class="shot" href="images/macro-build.webp"><img src="images/macro-build.webp" alt="Before building, it counts the blocks and shows what stays protected" width="680" height="620" loading="lazy"></a>
+<h2 id="macro-editor--your-first-hill-in-a-minute">Your first hill, in a minute</h2>
+<ol>
+<li>Press <strong>End</strong>. Hold the <strong>right button</strong> to look around, scroll to get closer.</li>
+<li>Choose <strong>Sculpt</strong> and drag across the land. <strong>Ctrl</strong> lowers, <strong>Shift</strong> smooths.</li>
+<li>Choose <strong>Materials</strong>, pick <em>Natural slopes</em> and paint: rock on the steep parts, grass
+   on the rest.</li>
+<li>Choose <strong>Plants</strong>, pick a forest and paint that too.</li>
+<li>Press <strong>C</strong> to compare with the world as it is. Drag the line across.</li>
+<li>Click <strong>Build</strong>.</li>
+</ol>
+<h2 id="macro-editor--getting-around">Getting around</h2>
+<table>
+<thead>
+<tr>
+<th>Do this</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hold right-click</td>
+<td>Look around</td>
+</tr>
+<tr>
+<td>Hold the middle button, or <strong>Space</strong></td>
+<td>Move the view</td>
+</tr>
+<tr>
+<td>Wheel</td>
+<td>Get closer or further, towards the mouse</td>
+</tr>
+<tr>
+<td>Your movement keys</td>
+<td>Fly</td>
+</tr>
+<tr>
+<td><strong>V</strong></td>
+<td>Look from above, and back</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Go to the selection, or where the mouse is</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Go back to where you stand</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Compare with the world</td>
+</tr>
+<tr>
+<td><strong>G</strong>, <strong>L</strong></td>
+<td>Grid, height lines</td>
+</tr>
+<tr>
+<td><strong>Tab</strong></td>
+<td>Hide the panels</td>
+</tr>
+<tr>
+<td><strong>F1</strong></td>
+<td>See all keys</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Map</strong> tab shows the whole world: click to go there. <strong>View</strong> has coordinates, other
+dimensions, saved places, and <em>Quality and speed</em> if it doesn't run smoothly.</p>
+<a class="shot" href="images/macro-world.webp"><img src="images/macro-world.webp" alt="A whole world seen from far away: snow, mountains, forests and rivers" width="1920" height="1080" loading="lazy"></a>
+<h2 id="macro-editor--tools">Tools</h2>
+<p>The number keys choose them. Hold <strong>Ctrl</strong> for the opposite, and <strong>Alt</strong> and click to take
+what is already there: a height, a material, a tree. <strong>Ctrl</strong> and the wheel change the size.</p>
+<h3 id="macro-editor--move">Move</h3>
+<p>Click <strong>anything that stands there</strong>: a tree, a house, a street lamp, whoever built it.
+Drag it somewhere else, turn it with <strong>R</strong>, replace it or take it away. The ground closes
+behind it. Houses take their chests and signs along.</p>
+<p><strong>Look through the view</strong> lists everything in sight by kind. Turn all the oaks into birches, or
+clear every dead tree, in two clicks. <strong>Keep</strong> puts a thing into your library.</p>
+<a class="shot" href="images/macro-things.webp"><img src="images/macro-things.webp" alt="Move: a house in the forest is picked, and everything that stands here is listed by kind" width="1920" height="1080" loading="lazy"></a>
+<blockquote>
+<p>It goes by shape and blocks, so sometimes it is wrong. Look at the outline before you
+build. Item frames, paintings and armor stands don't come along.</p>
+</blockquote>
+<h3 id="macro-editor--sculpt">Sculpt</h3>
+<p>Raise, lower, smooth, flatten, terraces, roughen, sharpen, fill hollows, slide, rain,
+cliffs, plateaus, valleys, coasts and blending. <em>Old land</em> brings the ground back as it
+is in the world. <em>Even slope</em> makes a ramp between two points.</p>
+<h3 id="macro-editor--landforms">Landforms</h3>
+<p>Set down a mountain, a crater, a canyon and more with one click, or use a picture of your
+own: white is high, black is low. <strong>Heightmap</strong> turns a whole picture into land, 8 or 16
+bits. <em>Design → Export heights</em> does the reverse.</p>
+<h3 id="macro-editor--materials-biomes-water">Materials, biomes, water</h3>
+<ul>
+<li><strong>Materials</strong> know where they are: stone on slopes, snow on top, sand at the water.
+  Change any of them, or make your own and keep it for other designs.</li>
+<li><strong>Biomes</strong> are painted, or assigned by height and slope. Their edges follow Minecraft's
+  4-block steps.</li>
+<li><strong>Water</strong>: press in a hollow and drag up to fill it. Rivers go from click to click and
+  always run downhill. If a lake would run over, you are told instead.</li>
+</ul>
+<a class="shot" href="images/macro-materials.webp"><img src="images/macro-materials.webp" alt="Materials: natural slopes painted onto a new mountain" width="1920" height="1080" loading="lazy"></a>
+<h3 id="macro-editor--plants-and-objects">Plants and objects</h3>
+<p>Paint forests, meadows and rocks that keep off roads and buildings. <strong>Objects</strong> sets down
+single ones or scatters them. Drop <code>.schem</code> files onto the window, or use what you copied
+in the editor.</p>
+<h3 id="macro-editor--roads">Roads</h3>
+<p>Click point after point. Roads cut into hills, bridge valleys, go through mountains, meet
+at crossings and bring pavements and lamps. There are also railways, walls, dikes and
+hedges. Click the pencil to change the cross-section.</p>
+<a class="shot" href="images/macro-roads.webp"><img src="images/macro-roads.webp" alt="Roads: a street that crosses a valley on a bridge, drawn before it is built" width="1920" height="1080" loading="lazy"></a>
+<h3 id="macro-editor--zones-and-plots">Zones and plots</h3>
+<p>Mark what an area is for, divide the land along a road into plots, and put a building on
+every plot, facing the road.</p>
+<h3 id="macro-editor--select-protect-measure">Select, Protect, Measure</h3>
+<ul>
+<li>With a <strong>selection</strong>, tools stay inside it, and <em>Change the land</em> works on all of it.</li>
+<li><strong>Protect</strong> shows in blue what will be kept. What was built by hand is recognised by
+  itself, but not always completely: <strong>look before you build</strong>, and mark what is missing.</li>
+<li><strong>Measure</strong> gives distances, areas and height profiles.</li>
+</ul>
+<h2 id="macro-editor--only-where">Only where</h2>
+<p>Every brush can be told where to work: only on steep ground, only above a height, only in
+one biome, away from buildings, in random patches. Combine as many as you like.</p>
+<h2 id="macro-editor--layers">Layers</h2>
+<p>Hide, lock, group, copy or weaken a layer at any time. Click one to see its settings.
+Roads and trees sit on the land as it is now: raise it later, and they come along.</p>
+<h2 id="macro-editor--on-servers">On servers</h2>
+<p>You need <code>compbuild.macro</code> to look and plan, and <code>compbuild.macro.build</code> to build. If the
+top bar says <strong>Look only</strong>, point at it to read why. Regions where you may not build stay
+as they are. See <a href="#multiplayer-paper">Multiplayer (Paper)</a> for limits and settings.</p>
+<p>On a server without the plugin you can look at the land around you and plan, but not
+build.</p>
+<h2 id="macro-editor--good-to-know">Good to know</h2>
+<ul>
+<li><strong>Big things take a moment.</strong> A million blocks take around ten seconds in your own
+  world, longer on a busy server.</li>
+<li><strong>Files</strong> go into <code>config/compbuildtools/macro/</code>: <code>objects</code>, <code>brushes</code> and <code>heightmaps</code>.</li>
+<li><strong>Didn't look right?</strong> <em>Builds → Take it back</em> also opens the design again, so you can
+  change it and build once more. If you have started another one, it is under
+  <em>Earlier versions</em>.</li>
+</ul></div></section>
 <section id="tools"><div class="page"><h1 id="tools--tools">Tools</h1>
 <p>The left <strong>rail</strong> holds every tool. The active tool's settings appear in the
 <strong>right panel</strong>, with a <strong>?</strong> button (a short description of the tool) and, for
@@ -1214,7 +1387,8 @@ browser (or prints the path to chat if it can't), handy for adding files or
 folders from outside the game.</p></div></section>
 <section id="top-bar-settings"><div class="page"><h1 id="top-bar-settings--top-bar-settings">Top Bar &amp; Settings</h1>
 <p>The top bar has five menus, plus the tool rail and status bar. The <strong>Quick Tools</strong>
-button at its right end closes the editor and opens <a href="#quick-tools">Quick Tools</a>.</p>
+button at its right end closes the editor and opens <a href="#quick-tools">Quick Tools</a>. <strong>Macro Editor</strong>
+beside it opens the view of the <a href="#macro-editor">whole world</a>.</p>
 <h2 id="top-bar-settings--file">File</h2>
 <ul>
 <li><strong>Import schematic…</strong> — the thumbnail browser (<a href="#schematics">Schematics</a>).</li>
@@ -1649,6 +1823,126 @@ only this node to builders who should have the small helpers but not the editor.
 speed, world border, loaded chunks, WorldGuard and other plugins. Refused blocks
 are put right on the player's screen at once. Frozen blocks are kept in
 <code>plugins/CompbuildStudioTools/frozen/</code> and survive restarts.</p>
+<h3 id="multiplayer-paper--macro-editor">Macro Editor</h3>
+<p>Players with <strong><code>compbuild.macro</code></strong> can look at the server's worlds from above and plan.
+Building needs <strong><code>compbuild.macro.build</code></strong> as well. Both are given to operators by
+default, and neither comes with <code>compbuild.edit</code>: seeing whole worlds is more than some
+servers want to allow.</p>
+<table>
+<thead>
+<tr>
+<th>Key under <code>macro-editor</code></th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>true</td>
+<td>The Macro Editor on this server at all.</td>
+</tr>
+<tr>
+<td><code>building</code></td>
+<td>true</td>
+<td>Off lets everyone look and plan, but nobody build.</td>
+</tr>
+<tr>
+<td><code>other-worlds</code></td>
+<td>true</td>
+<td>Look at worlds other than the one the player is in.</td>
+</tr>
+<tr>
+<td><code>hidden-worlds</code></td>
+<td><code>[]</code></td>
+<td>Worlds that nobody sees, by name or key.</td>
+</tr>
+<tr>
+<td><code>areas</code></td>
+<td><code>{}</code></td>
+<td>The only part of a world that is shown and may be changed: <code>world: [west, north, east, south]</code>.</td>
+</tr>
+<tr>
+<td><code>max-columns</code></td>
+<td>1000000</td>
+<td>The largest build, in columns of land (1000 × 1000). 0 is no limit.</td>
+</tr>
+<tr>
+<td><code>max-blocks</code></td>
+<td>10000000</td>
+<td>The largest build, in changed blocks. 0 is no limit.</td>
+</tr>
+<tr>
+<td><code>blocks-per-tick</code>, <code>ms-per-tick</code></td>
+<td>20000, 12</td>
+<td>How much is built each tick, whichever is reached first. Goes down by itself when the server is short of time.</td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td>2</td>
+<td>Threads that read the world's files.</td>
+</tr>
+<tr>
+<td><code>kb-per-second</code></td>
+<td>4096</td>
+<td>The most that is sent to one player.</td>
+</tr>
+<tr>
+<td><code>max-upload-mb</code></td>
+<td>64</td>
+<td>The largest design a player may send.</td>
+</tr>
+<tr>
+<td><code>keep-builds</code>, <code>keep-mb</code></td>
+<td>30, 2048</td>
+<td>How many builds can be undone, and the disk space they may take.</td>
+</tr>
+<tr>
+<td><code>log-builds</code></td>
+<td>true</td>
+<td>Who built and undid what, in the server's log.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the server does itself.</strong> The mod sends the design, never blocks. The server works
+the blocks out from its own world and checks permission, size, areas and WorldGuard. Land
+in regions where the player may not build stays as it is, and the player is told how
+much. Land that was never generated is neither shown nor built on.</p>
+<p><strong>Taking things back.</strong> Everyone can undo their own builds under <em>Builds</em>, also after a
+restart. With <code>compbuild.macro.manage</code> you can do that for everyone, also from the
+console:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/compbuildmacro list</code></td>
+<td>The last builds with number, player, size and state</td>
+</tr>
+<tr>
+<td><code>/compbuildmacro stop [number]</code></td>
+<td>Stops one that is running</td>
+</tr>
+<tr>
+<td><code>/compbuildmacro undo [number]</code></td>
+<td>Puts back what was there. Blocks somebody changed since then stay and are counted</td>
+</tr>
+<tr>
+<td><code>/compbuildmacro redo [number]</code></td>
+<td>Builds it again</td>
+</tr>
+<tr>
+<td><code>/compbuildmacro resume [number]</code></td>
+<td>Finishes one that was interrupted, for example by a crash</td>
+</tr>
+</tbody>
+</table>
+<p>Data is kept in <code>plugins/CompbuildStudioTools/macro/</code>. Back up your worlds before anyone
+builds whole landscapes: undo is made with care, but it is no backup.</p>
 <h2 id="multiplayer-paper--troubleshooting-the-handshake">Troubleshooting the handshake</h2>
 <p>If tools say the plugin isn't detected even though it's installed, walk the
 chain — each side leaves a breadcrumb:</p>
@@ -1666,7 +1960,7 @@ chain — each side leaves a breadcrumb:</p>
    still reports no reply, look for a warning that the player hasn't announced
    the channel.</li>
 <li>If the handshake line never appears, a <strong>proxy</strong> (Velocity/BungeeCord) may be
-   filtering the <code>compbuild:edit1</code> channel — allow it, or connect directly.</li>
+   filtering the <code>compbuild:edit1</code> and <code>compbuild:macro1</code> channels — allow them, or connect directly.</li>
 <li>Make sure you're on the <strong>current client jar</strong> — a stale jar is the most
    common cause. The decline message and the Settings "Server:" row both change
    wording between versions.</li>

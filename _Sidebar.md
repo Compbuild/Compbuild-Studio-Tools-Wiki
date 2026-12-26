@@ -5,6 +5,7 @@
 - [[Getting Started]]
 - [[Controls]]
 - [[Quick Tools]]
+- [[Macro Editor]]
 
 **Reference**
 - [[Tools]]

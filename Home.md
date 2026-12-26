@@ -5,7 +5,9 @@ An original, in-game **CAD-style world editor** for **Minecraft Java 26.3
 history, and a clean monochrome/orange UI. Build fast in singleplayer, or on a
 Paper server with the companion plugin.
 
-> **5.1.0-beta, for Minecraft 26.3 — expect bugs, and more tools and fixes are still coming.**
+> **5.2.0-beta, for Minecraft 26.3 — expect bugs, and more tools and fixes are still coming.**
+
+**New in 5.2:** the **[[Macro Editor]]**, for whole landscapes, forests, roads and towns.
 
 **New in 5.0:** [connected, lasso and combined selections](Tools#more-than-a-box),
 [your last copies](Tools#your-last-copies), [symmetry](Tools#symmetry),
@@ -41,6 +43,8 @@ Paper server with the companion plugin.
 - **Biomes** — paint biomes with the same noise patterns, undoably.
 - **Schematics** — import/export `.schem` / `.schematic` through a 3-D
   thumbnail browser with in-editor folders, icons, and favorites.
+- **Macro Editor** — see your whole world from above and shape it: mountains, rivers,
+  forests, roads, plots. Moves and replaces trees and houses that already stand there.
 - **Quick Tools** — sixteen small helpers for building by hand: fast placing and
   breaking, mirroring, air and free placement, rotating, swapping, faster flight
   and more. No editor needed.
@@ -58,6 +62,7 @@ Paper server with the companion plugin.
 - **[[Getting Started]]** — open the editor and make your first edit.
 - **[[Controls]]** — every key and click.
 - **[[Quick Tools]]** — helpers for building by hand, without the editor.
+- **[[Macro Editor]]** — whole landscapes at once.
 - **[[Tools]]** — the full tool reference.
 - **[[Materials, Palettes & Presets]]** — materials, Air, recents, palettes, presets.
 - **[[Schematics]]** — import/export builds.

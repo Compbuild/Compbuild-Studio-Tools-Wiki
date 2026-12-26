@@ -6,6 +6,7 @@ its own dedicated category, separate from the vanilla binds). Defaults:
 | Key | Action |
 | --- | ------ |
 | **Home** | Open/close the docked editor (**Esc** also closes) |
+| **End** | Open/close the **[[Macro Editor]]** |
 | **B** | Set a selection corner from the block you're looking at |
 | **G** | Delete the selection (clear to air) |
 | **C** | Copy the selection to the clipboard |
